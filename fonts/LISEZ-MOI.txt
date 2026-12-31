@@ -1,0 +1,6 @@
+Déposer ici le fichier de la police Kinzel Premium sous l'un de ces noms :
+  KinzelPremium.woff2  (recommandé)
+  KinzelPremium.woff
+  KinzelPremium.otf
+  KinzelPremium.ttf
+Puis recharger la page : le titre, le bandeau et le logo géant la prendront automatiquement.

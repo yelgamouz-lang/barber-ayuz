@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendez-vous — Barber Ayuz</title>
+<meta name="description" content="Réserve ton fauteuil chez Barber Ayuz en trente secondes : prestation, barbier, créneau, prénom et téléphone.">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c0b0a'/%3E%3Cpath d='M29 7C36 11 38 22 32 30 26 38 10 38 5 28 0 18 8 6 20 5c6-.4 10 1 12 4' fill='none' stroke='%23c9a45c' stroke-width='1.8' stroke-linecap='round'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23e3c98f'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tailwind.css">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ============================================================
+   PAGE RENDEZ-VOUS : styles propres à la page (le reste vient de site.css)
+   ============================================================ */
+.rdv-hero{position:relative;padding-top:calc(var(--nav-h) + 72px);padding-bottom:70px;overflow:hidden}
+.rdv-hero .inner{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.rdv-title{font-size:clamp(54px,9.2vw,150px);color:var(--neige);margin-top:18px}
+.rdv-title .w{display:inline-block;white-space:nowrap}
+.rdv-hero .manifesto{margin-top:26px;max-width:22em;font-size:clamp(22px,2.3vw,32px)}
+.rdv-hero .tape-stack{margin-top:28px}
+.rdv-hero .photo{position:relative;justify-self:end;width:min(100%,360px)}
+.rdv-hero .photo .ph{position:relative;overflow:hidden;border:1px solid transparent}
+.js .rdv-hero .photo .ph{clip-path:inset(0 0 100% 0)}
+.rdv-hero .photo.in .ph{clip-path:inset(0);border-color:rgba(201,164,92,.4);transition:clip-path 1.2s var(--ease-io) .3s,border-color .6s 1.3s}
+.rdv-hero .photo img{aspect-ratio:4/5;object-fit:cover}
+.js .rdv-hero .photo img{transform:scale(1.2)}
+.rdv-hero .photo.in img{transform:none;transition:transform 1.8s var(--ease-out) .3s}
+.rdv-hero .photo .tape{position:absolute;left:-14px;bottom:28px;z-index:2;--rot:-2deg}
+
+/* ---------- la réservation ---------- */
+.rdv{padding-top:30px;padding-bottom:120px}
+.rdv .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.rdv .booking{padding-left:46px}
+.pills.quatre{grid-template-columns:1fr 1fr}
+.pill small{display:block;font-size:12px;color:var(--ink-2);margin-top:3px;font-weight:400}
+.pill.sel small{color:rgba(12,11,10,.75)}
+.pill .l{display:flex;flex-direction:column}
+/* calendrier */
+.cal{max-width:620px;border:1px solid rgba(201,164,92,.22);background:rgba(255,250,250,.025);padding:18px 18px 14px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head .mois{font-family:var(--f-hand);font-size:30px;line-height:1;color:var(--or-2);text-transform:capitalize;min-width:9em}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:38px;height:38px;border:1px solid rgba(201,164,92,.3);display:flex;align-items:center;justify-content:center;color:var(--neige);transition:background .3s,border-color .3s}
+.cal-nav button:hover{background:rgba(201,164,92,.14);border-color:var(--or)}
+.cal-nav button[disabled]{opacity:.3;pointer-events:none}
+.cal-nav svg{width:14px;height:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .wd{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);text-align:center;padding:6px 0 10px;font-weight:600}
+.day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid rgba(201,164,92,.14);background:rgba(255,250,250,.03);color:var(--neige);font-weight:500;position:relative;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.day .n{font-size:16px;line-height:1}
+.day .m{font-family:var(--f-hand);font-size:13px;line-height:1;color:var(--or-2);white-space:nowrap}
+.day:hover:not(.off):not(.sel){background:rgba(201,164,92,.12);border-color:rgba(201,164,92,.5);transform:translateY(-2px)}
+.day.off{color:rgba(255,250,250,.26);pointer-events:none;background:transparent;border-style:dashed;border-color:rgba(201,164,92,.1)}
+.day.off .m{color:rgba(227,201,143,.45)}
+.day.vide{border:0;background:transparent;pointer-events:none}
+.day.sel{background:var(--or);color:var(--noir);border-color:var(--or)}
+.day.sel .m{color:rgba(12,11,10,.7)}
+.day.today .n::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--or-2);margin:3px auto 0}
+.day.sel.today .n::after{background:var(--noir)}
+.day.full{pointer-events:none}
+.day.full .n{text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:2px;color:rgba(255,250,250,.6)}
+.cal-leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.cal-leg span{display:inline-flex;align-items:center;gap:6px}
+.cal-leg i{width:12px;height:12px;border:1px solid rgba(201,164,92,.4);display:inline-block}
+.cal-leg i.a{background:var(--or)}.cal-leg i.b{background:transparent;border-style:dashed}.cal-leg i.c{background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(201,164,92,.5) 3px 4px)}
+/* créneaux */
+.jour-titre{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:26px 0 12px;max-width:620px}
+.jour-titre .j{font-family:var(--f-hand);font-size:28px;line-height:1;color:var(--or-2);text-transform:capitalize}
+.jour-titre .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.slots.quatre{grid-template-columns:repeat(4,1fr)}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px}
+.slot b{font-weight:500}
+.slot small{font-family:var(--f-hand);font-size:14px;line-height:1;color:var(--or-2);min-height:1em}
+.slot.sel small{color:rgba(12,11,10,.75)}
+.slot.pris{pointer-events:none;border-style:dashed;border-color:rgba(201,164,92,.22);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(201,164,92,.07) 6px 7px)}
+.slot.pris b{color:rgba(255,250,250,.5);text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:2px}
+.slot.pris small{color:var(--or)}
+.slot.past b{color:rgba(255,250,250,.35)}
+.slots .aucun{grid-column:1/-1;font-family:var(--f-hand);font-size:24px;color:var(--or-2);padding:14px 0}
+/* ticket blanc neige (encre noir luxe) */
+.ticket{position:sticky;top:calc(var(--nav-h) + 28px);padding:34px 34px 30px;border:1px solid rgba(140,107,53,.35);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 10px 0,transparent 6px,#fffafa 6.5px) 0 0/20px 10px repeat-x}
+.ticket::before{top:-9px;transform:rotate(180deg)}.ticket::after{bottom:-9px;background:radial-gradient(circle at 10px 10px,transparent 6px,#efe8de 6.5px) 0 0/20px 10px repeat-x}
+.ticket .th{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px dashed rgba(12,11,10,.25)}
+.ticket .th .eyebrow{color:#8c6b35}
+.ticket .th .eyebrow::before{background:#8c6b35}
+.ticket h3{font-family:var(--f-hand);font-size:40px;line-height:1;font-weight:400;color:#0c0b0a;margin-top:10px}
+.ticket .logo-mark{width:44px;height:44px}
+.ticket .logo-mark path{stroke:#8c6b35}.ticket .logo-mark text{fill:#0c0b0a}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;padding:20px 0;border-bottom:1px dashed rgba(12,11,10,.25)}
+.ticket dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c6b35;font-weight:600;padding-top:6px}
+.ticket dd{font-family:var(--f-hand);font-size:26px;line-height:1.05;color:#0c0b0a;text-transform:capitalize}
+.ticket dd.n{text-transform:none}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
+.ticket .tot span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2a2724;font-weight:600}
+.ticket .tot b{font-family:var(--f-hand);font-size:48px;line-height:1;font-weight:400;color:#0c0b0a}
+.ticket .fine{color:#4a443d}
+.ticket .stamp{position:absolute;right:26px;top:22px;--rot:8deg;opacity:0;transform:rotate(var(--rot)) scale(1.6);transition:opacity .45s,transform .6s var(--ease-out)}
+.ticket.ok .stamp{opacity:1;transform:rotate(var(--rot)) scale(1)}
+.ticket .agenda{margin-top:22px;padding-top:18px;border-top:1px dashed rgba(12,11,10,.25)}
+.ticket .agenda h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8c6b35;font-weight:600;margin-bottom:10px}
+.ticket .agenda ul{list-style:none;display:grid;gap:6px;font-size:14px;color:#2a2724}
+.ticket .agenda li{display:flex;justify-content:space-between;gap:10px}
+.ticket .agenda li b{font-weight:600;color:#0c0b0a}
+.ticket .agenda li i{font-style:normal;font-family:var(--f-hand);font-size:17px;color:#8c6b35}
+/* confirmation */
+.merci{display:none;max-width:620px}
+.rdv.fini .booking .etapes{display:none}
+.rdv.fini .merci{display:block}
+.merci .check{width:84px;height:84px;position:relative;margin-bottom:22px}
+.merci .check svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.merci .check path{fill:none;stroke:var(--or-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.merci h2{font-size:clamp(40px,5vw,66px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--neige)}
+.merci h2 em{font-style:normal;color:var(--or-2)}
+.merci .ligne{font-size:clamp(22px,2.2vw,30px);margin-top:22px;color:var(--or-2)}
+.merci .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.merci .fine{margin-top:26px;max-width:36em}
+.rdv .sh .sub{font-family:var(--f-hand);font-size:20px;color:var(--or-2);font-weight:400;margin-left:auto}
+.fx-note{font-family:var(--f-hand);font-size:22px;color:var(--or-2);margin-top:10px}
+/* footer compact */
+footer.compact .giant{font-size:clamp(70px,14vw,220px)}
+
+@media (max-width:900px){
+  .rdv-hero{padding-top:calc(var(--nav-h) + 40px);padding-bottom:40px}
+  .rdv-hero .inner{grid-template-columns:1fr}
+  .rdv-hero .photo{display:none}
+  .rdv-title{font-size:clamp(46px,13vw,90px)}
+  .rdv-hero .manifesto{text-align:left;font-weight:600}
+  .rdv .grid{grid-template-columns:1fr;gap:50px}
+  .rdv .booking{padding-left:0}
+  .pills.quatre{grid-template-columns:1fr}
+  .slots.quatre{grid-template-columns:repeat(3,1fr)}
+  .cal{padding:14px 12px 12px}
+  .day .m{display:none}
+  .ticket{position:static;padding:28px 22px 24px}
+  .ticket .stamp{right:14px;top:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="fond" aria-hidden="true"><i data-f="noir"></i><i data-f="gris"></i><i data-f="brun" class="on"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= PRELOADER (court) ================= -->
+<div id="loader" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 40 40">
+    <path d="M 29 7 C 36 11, 38 22, 32 30 C 26 38, 10 38, 5 28 C 0 18, 8 6, 20 5 C 26 4.6, 30 6, 32 9" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="20" y="27" text-anchor="middle" style="font-family:var(--f-title);font-size:22px;fill:#e3c98f">A</text>
+  </svg>
+  <div class="loader-title title" data-lettres>RENDEZ<span class="gap"> </span>VOUS</div>
+  <div class="loader-bottom">
+    <div class="trait" id="trait"></div>
+    <div class="tape dark sm msg" id="loader-msg">on prépare le fauteuil…</div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="nav fixed top-0 inset-x-0 z-[7000] grid items-center" id="nav">
+  <a href="index.html" class="brand" aria-label="Barber Ayuz — accueil">
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M 29 7 C 36 11, 38 22, 32 30 C 26 38, 10 38, 5 28 C 0 18, 8 6, 20 5 C 26 4.6, 30 6, 32 9"/>
+      <text x="20" y="27" text-anchor="middle">A</text>
+    </svg>
+    <span class="ecrit" id="brand-txt">Barber Ayuz</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="index.html#services" data-rl>Prestations<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="index.html#barbers" data-rl>Barbiers<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="index.html#shop" data-rl>Le salon<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="#reserver" class="active" data-rl>Rendez-vous<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+  </nav>
+  <div class="nav-right">
+    <a href="index.html" class="btn sm ghost"><span>Retour au salon</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 3 13M11 13H3V5"/></svg></i></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="close hand" id="menu-close">fermer ×</button>
+  <a href="index.html#services">Prestations</a>
+  <a href="index.html#barbers">Barbiers</a>
+  <a href="index.html#shop">Le salon</a>
+  <a href="#reserver">Rendez-vous</a>
+  <a href="index.html" class="btn ghost" style="align-self:flex-start;margin-top:20px"><span>Retour au salon</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 3 13M11 13H3V5"/></svg></i></a>
+</div>
+
+<main id="top">
+
+<!-- ================= EN-TÊTE DE PAGE ================= -->
+<section class="rdv-hero wrap" data-ton="brun">
+  <div class="inner">
+    <div>
+      <div class="eyebrow fx-k">Rendez-vous · en ligne, en trente secondes</div>
+      <h1 class="rdv-title title" data-fx="cine">Réserve<span class="gap"> </span>ton<span class="gap"> </span>fauteuil</h1>
+      <p class="manifesto" data-fx="6">Choisis ta prestation, ton barbier, ton créneau. Un <em>prénom</em>, un <em>numéro</em>, et le fauteuil est à toi.</p>
+      <div class="tape-stack">
+        <span class="tape ecrit">sans acompte</span>
+        <span class="tape dark ecrit">annulation libre jusqu'à 2 h avant</span>
+        <span class="tape ecrit">les créneaux pris s'affichent « réservé »</span>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=78" alt="Un barbier au travail chez Barber Ayuz" width="720" height="900"><span class="lum"></span></div>
+      <span class="tape dark ecrit">le fauteuil n°2, celui près de la fenêtre</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RÉSERVATION ================= -->
+<section class="rdv bloc wrap shade" id="reserver" data-ton="gris">
+  <div class="rule" style="width:94%"></div>
+  <div class="grid">
+    <form class="booking" id="booking" novalidate>
+      <div class="etapes">
+        <div class="step rv">
+          <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>1</span><span class="fil-n">La prestation</span><span class="sub ecrit">dans le langage du salon</span></div>
+          <div class="pills quatre" id="pills">
+            <button type="button" class="pill pop" style="--k:0" data-id="coupe" data-name="Coupe" data-price="28" data-min="30"><span class="l">Coupe<small>ciseaux ou tondeuse, finitions au rasoir · 30 min</small></span><span class="p">28&nbsp;€</span></button>
+            <button type="button" class="pill pop" style="--k:1" data-id="barbe" data-name="Barbe" data-price="19" data-min="30"><span class="l">Barbe<small>taille, contours, serviette chaude · 30 min</small></span><span class="p">19&nbsp;€</span></button>
+            <button type="button" class="pill pop" style="--k:2" data-id="coupe-barbe" data-name="Coupe + Barbe" data-price="42" data-min="60"><span class="l">Coupe + Barbe<small>le combo complet · 1 h</small></span><span class="p">42&nbsp;€</span></button>
+            <button type="button" class="pill pop" style="--k:3" data-id="degrade" data-name="Dégradé + contours" data-price="32" data-min="30"><span class="l">Dégradé + contours<small>skin fade, low, mid ou high · 30 min</small></span><span class="p">32&nbsp;€</span></button>
+          </div>
+        </div>
+
+        <div class="step rv">
+          <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>2</span><span class="fil-n">Le barbier</span></div>
+          <div class="avatars" id="avatars">
+            <button type="button" class="av pop sel" style="--k:0" data-name="n'importe"><span class="ring any">n'imp.</span><span class="nm">n'importe</span></button>
+            <button type="button" class="av pop" style="--k:1" data-name="Ayuz"><span class="ring"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Ayuz</span></button>
+            <button type="button" class="av pop" style="--k:2" data-name="Yassine"><span class="ring"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Yassine</span></button>
+            <button type="button" class="av pop" style="--k:3" data-name="Karim"><span class="ring"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Karim</span></button>
+            <button type="button" class="av pop" style="--k:4" data-name="Mehdi"><span class="ring"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Mehdi</span></button>
+          </div>
+          <p class="fx-note ecrit" id="av-note">n'importe : on te donne le premier fauteuil libre</p>
+        </div>
+
+        <div class="step rv">
+          <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>3</span><span class="fil-n">Le jour et l'heure</span><span class="sub ecrit">agenda du salon, en direct</span></div>
+          <div class="cal" id="cal" role="group" aria-label="Calendrier">
+            <div class="cal-head">
+              <div class="mois" id="cal-mois">—</div>
+              <div class="cal-nav">
+                <button type="button" id="cal-prev" aria-label="Mois précédent"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+                <button type="button" id="cal-next" aria-label="Mois suivant"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+              </div>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-leg"><span><i class="a"></i>ton jour</span><span><i class="b"></i>fermé ou passé</span><span><i class="c"></i>complet</span></div>
+          </div>
+          <div class="jour-titre"><span class="j" id="jour-txt">—</span><span class="k" id="jour-libres">—</span></div>
+          <div class="slots quatre" id="slots" aria-live="polite"></div>
+        </div>
+
+        <div class="step rv">
+          <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>4</span><span class="fil-n">Toi</span><span class="sub ecrit">juste un prénom et un numéro</span></div>
+          <div class="you">
+            <div><label for="name" class="fx-k">Prénom</label><input id="name" name="name" type="text" placeholder="Ton prénom" autocomplete="given-name" required></div>
+            <div><label for="phone" class="fx-k">Téléphone</label><input id="phone" name="phone" type="tel" placeholder="+33 6 __ __ __ __" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+        </div>
+
+        <div class="step rv">
+          <div class="summary hand ecrit" id="summary" aria-live="polite">Choisis un créneau dans l'agenda.</div>
+          <button type="submit" class="btn" data-tour id="confirm"><span>Réserver ce créneau</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg></i></button>
+          <p class="fine mots">Confirmation par SMS. Sans acompte, annulation libre jusqu'à deux heures avant.</p>
+        </div>
+      </div>
+
+      <div class="merci" id="merci">
+        <div class="check"><svg viewBox="0 0 84 84"><path class="draw" d="M 60 8 C 78 14, 84 40, 70 60 C 56 80, 20 80, 8 58 C -3 36, 12 8, 40 6 C 48 5.4, 54 7, 58 10"/><path class="draw" d="M 26 44 L 38 56 L 60 30"/></svg></div>
+        <h2 id="merci-titre">C'est noté, <em>à tout à l'heure</em>.</h2>
+        <p class="ligne hand ecrit" id="merci-ligne">—</p>
+        <div class="actions">
+          <a class="btn" id="ics" download="barber-ayuz.ics" href="#"><span>Ajouter à mon calendrier</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M5 8l3 3 3-3M3 13h10"/></svg></i></a>
+          <a class="btn ghost" id="gcal" target="_blank" rel="noopener" href="#"><span>Google Agenda</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+          <button type="button" class="btn ghost" id="encore"><span>Un autre rendez-vous</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8A5 5 0 1 1 8 3h3M9 1l2 2-2 2"/></svg></i></button>
+        </div>
+        <p class="fine mots">Un SMS de rappel part la veille. Pour annuler ou décaler, réponds simplement au SMS ou appelle le salon.</p>
+      </div>
+    </form>
+
+    <aside class="ticket neige rv" id="ticket" style="--k:1">
+      <span class="tape stamp">confirmé ✓</span>
+      <div class="th">
+        <div><div class="eyebrow">Ton ticket</div><h3 class="ecrit">Barber Ayuz</h3></div>
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M 29 7 C 36 11, 38 22, 32 30 C 26 38, 10 38, 5 28 C 0 18, 8 6, 20 5 C 26 4.6, 30 6, 32 9"/><text x="20" y="27" text-anchor="middle">A</text></svg>
+      </div>
+      <dl>
+        <dt>Prestation</dt><dd id="t-presta">—</dd>
+        <dt>Barbier</dt><dd id="t-barbier">—</dd>
+        <dt>Jour</dt><dd id="t-jour">—</dd>
+        <dt>Heure</dt><dd id="t-heure">—</dd>
+        <dt>Nom</dt><dd id="t-nom" class="n">—</dd>
+      </dl>
+      <div class="tot"><span>À régler au salon</span><b id="t-prix">—</b></div>
+      <p class="fine">12 rue des Barbiers, Centre-ville · sans rendez-vous avant midi</p>
+      <div class="agenda">
+        <h4 id="ag-titre">Agenda du jour</h4>
+        <ul id="ag-liste"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="compact mt-10 overflow-hidden bg-gradient-to-b from-brun-800 to-brun-900 text-neige border-t border-or/40" data-ton="brun">
+  <div class="foot-bar flex flex-wrap justify-between items-center gap-5 py-6 text-sm font-medium">
+    <div class="flex gap-8"><a href="index.html" data-rl>Retour au salon</a><a href="index.html#services" data-rl>Prestations</a><a href="index.html#barbers" data-rl>Barbiers</a></div>
+    <a href="tel:+33600000000" class="text-neige/70 font-normal" data-rl>Appeler le salon</a>
+    <span class="text-neige/70 font-normal">©2026 Barber Ayuz</span>
+  </div>
+  <div class="giant title wrap pt-6" data-lettres aria-hidden="true">Barber<span class="gap"> </span>Ayuz</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const D = document, R = D.documentElement;
+  const $ = (s, r = D) => r.querySelector(s);
+  const $$ = (s, r = D) => [...r.querySelectorAll(s)];
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const anim = R.classList.contains('js') && window.gsap && window.ScrollTrigger && window.Lenis;
+  const souris = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const large = () => innerWidth >= 900;
+  const boite = (b, c, ...e) => { const s = D.createElement(b); if (c) s.className = c; s.append(...e); return s; };
+  const NS = 'http://www.w3.org/2000/svg', svg = (t, a) => { const e = D.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const textes = (root, skip = '.tape,svg,.sl,.fx-lu') => { const T = [], w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode; if (t.data.trim() && !t.parentElement.closest(skip)) T.push(t); } return T; };
+
+  /* ---------- menu mobile ---------- */
+  const menu = $('#mobile-menu'), burger = $('#burger');
+  const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  burger.addEventListener('click', () => { menu.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); });
+  $('#menu-close').addEventListener('click', closeMenu);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ======================================================================
+     L'AGENDA (front-end de démonstration)
+     - horaires : mardi → dimanche 10:00-20:00, vendredi jusqu'à 22:00, lundi fermé
+     - créneaux de 30 min ; une prestation d'1 h prend deux créneaux
+     - les réservations « déjà prises » sont tirées au sort de façon stable
+       (même agenda à chaque visite) ; celles faites ici sont gardées dans le navigateur
+     ====================================================================== */
+  const BARBIERS = ['Ayuz', 'Yassine', 'Karim', 'Mehdi'];
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const pad = n => String(n).padStart(2, '0');
+  const cle = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const deCle = k => { const [y, m, j] = k.split('-').map(Number); return new Date(y, m - 1, j); };
+  const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const maintenant = new Date();
+  const ferme = d => d.getDay() === 1;
+  const heures = d => d.getDay() === 5 ? [10, 22] : [10, 20];
+  const creneaux = d => { const [a, b] = heures(d), T = []; for (let h = a; h < b; h++) { T.push(`${pad(h)}:00`); T.push(`${pad(h)}:30`); } return T; };
+  const plus30 = t => { const [h, m] = t.split(':').map(Number); const x = h * 60 + m + 30; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; };
+  const passe = (d, t) => { if (cle(d) !== cle(auj)) return d < auj; const [h, m] = t.split(':').map(Number); return h * 60 + m <= maintenant.getHours() * 60 + maintenant.getMinutes() + 20; };
+  // tirage stable : même graine → même agenda à chaque visite (démo)
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
+  const demo = (k, t, b) => { const d = deCle(k), seuil = d.getDay() === 6 || d.getDay() === 5 ? .55 : .36, h = +t.slice(0, 2), pointe = h >= 17 ? .18 : h < 12 ? -.08 : 0; return hash(`${k}|${t}|${b}`) < seuil + pointe; };
+  const STORE = 'ayuz-rdv';
+  const miens = (() => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } })();
+  const garder = () => { try { localStorage.setItem(STORE, JSON.stringify(miens)); } catch {} };
+  const pris = (k, t, b) => demo(k, t, b) || miens.some(r => r.k === k && r.b === b && (r.t === t || (r.min === 60 && plus30(r.t) === t)));
+  const libreChez = (k, t, b, min) => !pris(k, t, b) && (min < 60 || (creneaux(deCle(k)).includes(plus30(t)) && !pris(k, plus30(t), b)));
+  const quiLibre = (k, t, b, min) => b === "n'importe" ? BARBIERS.find(x => libreChez(k, t, x, min)) || null : (libreChez(k, t, b, min) ? b : null);
+  const libresDuJour = (d, b, min) => creneaux(d).filter(t => !passe(d, t) && quiLibre(cle(d), t, b, min));
+
+  /* ---------- état ---------- */
+  const q = new URLSearchParams(location.search);
+  const state = { presta: null, prix: 0, min: 30, barbier: "n'importe", jour: null, heure: null, nom: '', tel: '' };
+  let vue = new Date(auj.getFullYear(), auj.getMonth(), 1);
+
+  const pills = $('#pills'), avatars = $('#avatars'), slots = $('#slots'), grille = $('#cal-grid'), summary = $('#summary');
+  const T = { presta: $('#t-presta'), barbier: $('#t-barbier'), jour: $('#t-jour'), heure: $('#t-heure'), nom: $('#t-nom'), prix: $('#t-prix') };
+  const jourLong = d => `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
+  const jourCourt = d => `${JOURS[d.getDay()].slice(0, 3)}. ${d.getDate()} ${MOIS[d.getMonth()].slice(0, 4)}.`;
+
+  const pop = (parent, els) => { els.forEach((e, i) => { e.classList.add('pop'); e.style.setProperty('--k', i % 14); }); parent.replaceChildren(...els); if (anim) requestAnimationFrame(() => requestAnimationFrame(() => els.forEach(e => e.classList.add('va')))); else els.forEach(e => e.classList.add('va')); };
+
+  const ticket = () => {
+    T.presta.textContent = state.presta ? state.presta : '—';
+    T.barbier.textContent = state.barbier;
+    T.jour.textContent = state.jour ? jourLong(state.jour) : '—';
+    T.heure.textContent = state.heure ? `${state.heure} → ${state.min === 60 ? plus30(plus30(state.heure)) : plus30(state.heure)}` : '—';
+    T.nom.textContent = state.nom || '—';
+    T.prix.textContent = state.presta ? `${state.prix} €` : '—';
+    if (state.jour && state.heure && state.presta) summary.innerHTML = `${state.presta} avec ${state.barbier === "n'importe" ? 'le premier barbier libre' : state.barbier}, ${jourLong(state.jour)} à ${state.heure} — <b>${state.prix}&nbsp;€</b>`;
+    else if (state.jour && !state.heure) summary.textContent = `Choisis une heure le ${jourLong(state.jour)}.`;
+    else if (!state.presta) summary.textContent = 'Choisis d\'abord une prestation.';
+    if (anim) gsap.fromTo(summary, { opacity: .4 }, { opacity: 1, duration: .5 });
+    agenda();
+  };
+  const agenda = () => {
+    const ul = $('#ag-liste'), d = state.jour || auj; $('#ag-titre').textContent = `Agenda du ${jourCourt(d)} · ${state.barbier === "n'importe" ? 'tous fauteuils' : state.barbier}`;
+    const lignes = creneaux(d).filter((t, i) => i % 2 === 0).slice(0, 10).map(t => { const b = state.barbier === "n'importe" ? BARBIERS : [state.barbier]; const occ = b.filter(x => pris(cle(d), t, x)).length;
+      return boite('li', '', boite('b', '', t), boite('i', '', passe(d, t) ? 'passé' : occ >= b.length ? 'réservé' : b.length > 1 ? `${b.length - occ} libre${b.length - occ > 1 ? 's' : ''}` : 'libre')); });
+    ul.replaceChildren(...lignes);
+  };
+
+  /* ---------- calendrier ---------- */
+  const rendreCal = () => {
+    $('#cal-mois').textContent = `${MOIS[vue.getMonth()]} ${vue.getFullYear()}`;
+    const fin = new Date(auj.getFullYear(), auj.getMonth() + 2, 1);
+    $('#cal-prev').disabled = vue <= new Date(auj.getFullYear(), auj.getMonth(), 1);
+    $('#cal-next').disabled = new Date(vue.getFullYear(), vue.getMonth() + 1, 1) >= fin;
+    const els = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(w => boite('div', 'wd', w));
+    const premier = (vue.getDay() + 6) % 7, nb = new Date(vue.getFullYear(), vue.getMonth() + 1, 0).getDate();
+    for (let i = 0; i < premier; i++) els.push(boite('div', 'day vide'));
+    for (let j = 1; j <= nb; j++) { const d = new Date(vue.getFullYear(), vue.getMonth(), j), b = boite('button', 'day', boite('span', 'n', String(j))); b.type = 'button'; b.dataset.k = cle(d);
+      const m = boite('span', 'm'); b.append(m);
+      if (d < auj || ferme(d) || d >= fin) { b.classList.add('off'); m.textContent = ferme(d) && d >= auj ? 'fermé' : ''; }
+      else { const n = libresDuJour(d, state.barbier, state.min).length; if (!n) { b.classList.add('full'); m.textContent = 'complet'; } else m.textContent = `${n} libre${n > 1 ? 's' : ''}`; }
+      if (cle(d) === cle(auj)) b.classList.add('today');
+      if (state.jour && cle(d) === cle(state.jour)) b.classList.add('sel');
+      els.push(b); }
+    grille.replaceChildren(...els);
+    const jours = els.filter(e => e.classList.contains('day') && !e.classList.contains('vide'));
+    if (anim) { jours.forEach((e, i) => { e.style.opacity = 0; e.style.transform = 'scale(.7)'; }); gsap.to(jours, { opacity: 1, scale: 1, duration: .55, ease: 'power3.out', stagger: { each: .018, from: 'start' }, clearProps: 'opacity,transform' }); }
+  };
+  const rendreSlots = () => {
+    if (!state.jour) { $('#jour-txt').textContent = 'choisis un jour'; $('#jour-libres').textContent = ''; slots.replaceChildren(); return; }
+    const d = state.jour, k = cle(d), b = state.barbier, min = state.min;
+    $('#jour-txt').textContent = jourLong(d);
+    const els = creneaux(d).map(t => { const el = boite('button', 'slot', boite('b', '', t)); el.type = 'button'; el.dataset.t = t; const s = boite('small'); el.append(s);
+      if (passe(d, t)) { el.classList.add('past', 'pris'); el.disabled = true; s.textContent = 'passé'; }
+      else { const qui = quiLibre(k, t, b, min); if (!qui) { el.classList.add('pris'); el.disabled = true; s.textContent = 'réservé'; } else s.textContent = b === "n'importe" ? qui : (min === 60 ? '1 h' : ''); }
+      if (state.heure === t) el.classList.add('sel'); return el; });
+    const n = els.filter(e => !e.disabled).length; $('#jour-libres').textContent = n ? `${n} créneau${n > 1 ? 'x' : ''} libre${n > 1 ? 's' : ''}` : 'complet';
+    if (!n) els.push(boite('div', 'aucun', ferme(d) ? 'Le salon est fermé ce jour-là.' : 'Plus rien ce jour-là, essaie un autre jour.'));
+    pop(slots, els);
+  };
+
+  /* ---------- choix ---------- */
+  const choisir = (container, cls, cb) => b => { if (!b || b.disabled) return; $$(cls, container).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); cb(b); };
+  const pick = (container, cls, cb) => { const f = choisir(container, cls, cb); container.addEventListener('click', e => f(e.target.closest(cls))); return f; };
+  const pickPresta = pick(pills, '.pill', b => { state.presta = b.dataset.name; state.prix = +b.dataset.price; const min = +b.dataset.min; if (min !== state.min) { state.min = min; if (state.heure && !quiLibre(cle(state.jour), state.heure, state.barbier, min)) state.heure = null; rendreCal(); rendreSlots(); } ticket(); });
+  const pickBarbier = pick(avatars, '.av', b => { state.barbier = b.dataset.name; $('#av-note').textContent = state.barbier === "n'importe" ? "n'importe : on te donne le premier fauteuil libre" : `${state.barbier} te prend ; si c'est complet, choisis « n'importe »`; if (state.heure && state.jour && !quiLibre(cle(state.jour), state.heure, state.barbier, state.min)) state.heure = null; rendreCal(); rendreSlots(); ticket(); });
+  grille.addEventListener('click', e => { const b = e.target.closest('.day'); if (!b || b.classList.contains('off') || b.classList.contains('full') || b.classList.contains('vide')) return; $$('.day.sel', grille).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); state.jour = deCle(b.dataset.k); state.heure = null; rendreSlots(); ticket(); });
+  slots.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b || b.disabled) return; $$('.slot.sel', slots).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); state.heure = b.dataset.t; ticket(); });
+  $('#cal-prev').addEventListener('click', () => { vue = new Date(vue.getFullYear(), vue.getMonth() - 1, 1); rendreCal(); });
+  $('#cal-next').addEventListener('click', () => { vue = new Date(vue.getFullYear(), vue.getMonth() + 1, 1); rendreCal(); });
+  $('#name').addEventListener('input', e => { state.nom = e.target.value.trim(); T.nom.textContent = state.nom || '—'; e.target.classList.remove('ko'); });
+  $('#phone').addEventListener('input', e => { state.tel = e.target.value.trim(); e.target.classList.remove('ko'); });
+
+  // pré-remplissage depuis l'accueil (?p=coupe|barbe|coupe-barbe|degrade&b=Ayuz)
+  pickPresta($(`#pills .pill[data-id="${(q.get('p') || 'coupe').replace(/[^a-z-]/g, '')}"]`) || $('#pills .pill'));
+  const qb = $$('#avatars .av').find(a => a.dataset.name === q.get('b')); if (qb) pickBarbier(qb);
+  // premier jour ouvert avec un créneau
+  (() => { for (let i = 0; i < 14; i++) { const d = new Date(auj); d.setDate(auj.getDate() + i); if (!ferme(d) && libresDuJour(d, state.barbier, state.min).length) { state.jour = d; vue = new Date(d.getFullYear(), d.getMonth(), 1); break; } } })();
+  rendreCal(); rendreSlots(); ticket();
+
+  /* ---------- confirmation ---------- */
+  const icsDate = (d, t) => `${cle(d).replace(/-/g, '')}T${t.replace(':', '')}00`;
+  $('#booking').addEventListener('submit', e => {
+    e.preventDefault(); const name = $('#name'), phone = $('#phone'); let ok = true;
+    [name, phone].forEach(i => { const bad = !i.value.trim() || (i === phone && i.value.replace(/\D/g, '').length < 9); i.classList.toggle('ko', bad); if (bad) ok = false; });
+    if (!ok) { summary.textContent = 'Dis-nous ton prénom et un numéro pour confirmer.'; if (anim) gsap.fromTo(summary, { x: -6 }, { x: 0, duration: .5, ease: 'elastic.out(1,.4)' }); return; }
+    if (!state.jour || !state.heure) { summary.textContent = 'Choisis un jour et une heure dans l\'agenda.'; return; }
+    const k = cle(state.jour), qui = quiLibre(k, state.heure, state.barbier, state.min);
+    if (!qui) { state.heure = null; rendreSlots(); summary.textContent = 'Ce créneau vient de partir, choisis-en un autre.'; return; }
+    state.barbier = qui; state.nom = name.value.trim(); state.tel = phone.value.trim();
+    miens.push({ k, t: state.heure, b: qui, p: state.presta, min: state.min, nom: state.nom }); garder();
+    const deb = icsDate(state.jour, state.heure), fin = icsDate(state.jour, state.min === 60 ? plus30(plus30(state.heure)) : plus30(state.heure));
+    const titre = `Barber Ayuz — ${state.presta} avec ${qui}`, lieu = '12 rue des Barbiers, Centre-ville';
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barber Ayuz//Rendez-vous//FR', 'BEGIN:VEVENT', `UID:${Date.now()}@barber-ayuz`, `DTSTAMP:${icsDate(new Date(), `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`)}`, `DTSTART:${deb}`, `DTEND:${fin}`, `SUMMARY:${titre}`, `LOCATION:${lieu}`, `DESCRIPTION:${state.presta} · ${state.prix} € à régler au salon. Annulation libre jusqu'à 2 h avant.`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('#ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titre)}&dates=${deb}/${fin}&location=${encodeURIComponent(lieu)}&details=${encodeURIComponent(state.presta + ' · ' + state.prix + ' €')}`;
+    $('#merci-titre').innerHTML = `C'est noté ${state.nom}, <em>à ${state.heure}</em>.`;
+    $('#merci-ligne').innerHTML = `${state.presta} avec ${qui}, ${jourLong(state.jour)} — <b>${state.prix}&nbsp;€</b> à régler au salon.`;
+    ticket(); $('#ticket').classList.add('ok'); $('#reserver').classList.add('fini');
+    if (anim) { $$('#merci path.draw').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      gsap.to('#merci path.draw', { strokeDashoffset: 0, duration: 1, stagger: .35, ease: 'power2.inOut', delay: .2 });
+      $('#merci-ligne').classList.remove('va'); requestAnimationFrame(() => setTimeout(() => $('#merci-ligne').classList.add('va'), 400));
+      gsap.from('#merci h2, #merci .actions .btn, #merci .fine', { opacity: 0, y: 16, duration: .8, stagger: .1, ease: 'power3.out' });
+      $$('#merci .mots .mo').forEach(m => m.style.color = 'inherit');
+      lenis ? lenis.scrollTo('#reserver', { offset: -10, duration: 1.2 }) : null; ScrollTrigger.refresh(); }
+    else { $('#merci-ligne').classList.add('va'); $('#reserver').scrollIntoView(); }
+  });
+  $('#encore').addEventListener('click', () => { $('#reserver').classList.remove('fini'); $('#ticket').classList.remove('ok'); state.heure = null; state.nom = ''; $('#name').value = ''; $('#phone').value = ''; rendreCal(); rendreSlots(); ticket(); if (anim) ScrollTrigger.refresh(); });
+
+  /* ---------- découpes en lettres ---------- */
+  const lettres = el => { const U = []; textes(el, 'svg,.sl').forEach(t => { const f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const w = boite('span', 'w'); [...m].forEach(ch => { const c = boite('span', 'c', ch); U.push(c); w.append(c); }); f.append(w); });
+      t.replaceWith(f); }); return U; };
+  $$('[data-lettres]').forEach(el => lettres(el));
+  const fitTitles = () => { $$('#loader .loader-title, footer .giant').forEach(el => { el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize), avail = el.clientWidth;
+      const need = [...el.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0) + avail * 0.06; if (need > avail) el.style.fontSize = (base * avail / need) + 'px'; }); };
+  fitTitles(); if (D.fonts) D.fonts.ready.then(fitTitles); addEventListener('resize', fitTitles);
+
+  let lenis = null;
+  if (!anim) { const l = $('#loader'); l && l.remove(); R.classList.remove('js'); $$('.ecrit').forEach(t => t.classList.add('va')); return; }
+
+  /* ======================================================================
+     ANIMATIONS (html.js seulement)
+     ====================================================================== */
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ force3D: true });
+  const prepDraw = p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return L; };
+  $$('path.draw').filter(p => !p.closest('#merci')).forEach(prepDraw);
+  const draw = (p, dur = .9, delay = 0) => p && gsap.to(p, { strokeDashoffset: 0, duration: dur, delay, ease: 'power2.inOut' });
+  const unefois = (el, cb, marge = 14) => el && ScrollTrigger.create({ trigger: el, start: `top ${100 - marge}%`, once: true, onEnter: () => cb(el) });
+
+  lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: .95 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  R.classList.add('lenis'); lenis.stop();
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2 || !$(id)) return; e.preventDefault(); closeMenu(); lenis.scrollTo($(id), { offset: -10, duration: 1.4 }); }));
+
+  /* ---------- titres ---------- */
+  const coupe = (h, parLettres) => { h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' ')); const U = [];
+    textes(h).forEach(t => { const accent = !!t.parentElement.closest('em'), f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const s = boite('span', 'fx-m');
+        if (parLettres) [...m].forEach(c => { const l = boite('span', 'fx-u', c); s.append(l); U.push(l); }); else { s.textContent = m; if (accent) s.classList.add('cote'); U.push(s); } f.append(s); });
+      t.replaceWith(f); }); return U; };
+  const six = h => { const U = coupe(h, false), W = R.clientWidth - 6;
+    const P = U.map(u => { const r = u.getBoundingClientRect(); return { g: Math.max(0, r.left - 6), d: Math.max(0, W - r.right), w: Math.max(1, r.width), e: parseFloat(getComputedStyle(u).fontSize) }; });
+    h.classList.add('fx-6'); let g = 0, c = 0; const nb = U.filter(u => u.classList.contains('cote')).length, nbg = U.length - nb;
+    h.style.setProperty('--dk', Math.min(110, 1600 / Math.max(1, nbg)).toFixed(0) + 'ms'); h.style.setProperty('--dk2', Math.min(75, 900 / Math.max(1, nb)).toFixed(0) + 'ms');
+    U.forEach((u, i) => { const p = P[i];
+      if (u.classList.contains('cote')) { const s = (c < nb / 2 ? -1 : 1) * (nb === 1 ? -1 : 1); u.style.setProperty('--d', s * Math.min(2.6 * p.e, s < 0 ? p.g : p.d) + 'px'); u.style.setProperty('--k', c++); }
+      else { u.style.setProperty('--k', g++); u.style.setProperty('--f', Math.min(1.65, Math.max(1.2, 1 + 120 / p.w), 1 + 2 * Math.min(p.g, p.d) / p.w).toFixed(3)); } });
+    return h; };
+  const cine = h => { const U = lettres(h); h.classList.add('cine'); U.forEach((c, i) => c.style.setProperty('--k', i)); h.style.setProperty('--dk', Math.min(36, 1100 / Math.max(1, U.length)).toFixed(0) + 'ms'); return h; };
+  const heroTitre = cine($('.rdv-title')), heroManif = six($('.rdv-hero .manifesto'));
+
+  /* ---------- phrases, montées, écritures ---------- */
+  $$('.mots').forEach(c => { let k = 0; textes(c).forEach(t => { const f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const s = boite('span', 'mo', m); s.style.setProperty('--k', k++); f.append(s); }); t.replaceWith(f); });
+    unefois(c, () => c.classList.add('va'), 10); });
+  $$('.fx-k').forEach(k => { if (k.closest('.rdv-hero')) return; unefois(k, () => k.classList.add('va'), 8); });
+  $$('.rv').forEach(r => unefois(r, () => r.classList.add('va'), 10));
+  $$('.pill.pop, .av.pop').forEach(r => unefois(r.parentElement, () => r.classList.add('va'), 12));
+  $$('.ecrit').forEach(t => { if (t.closest('.rdv-hero,.nav,#summary,#merci')) return;
+    const grp = t.closest('.sh,.ticket .th,.step') || t, freres = $$('.ecrit', grp), i = freres.indexOf(t);
+    t.style.setProperty('--dl', (.35 + Math.max(0, i) * .18).toFixed(2) + 's'); unefois(grp, () => t.classList.add('va'), 12); });
+  unefois($('#summary'), () => $('#summary').classList.add('va'), 10);
+
+  /* ---------- lettres qui roulent ---------- */
+  if (souris) $$('[data-rl]').forEach(e => { const keep = $('svg', e); const txt = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && n.tagName !== 'SVG')).map(n => n.textContent).join('').trim().replace(/\s+/g, ' ');
+    if (!txt) return; const v = boite('span', 'rl'); v.setAttribute('aria-hidden', 'true'); let k = 0;
+    txt.split(' ').forEach((m, i) => { if (i) v.append(' '); v.append(boite('span', 'rl-m', ...[...m].map(c => { const l = boite('span', 'rl-l', c); l.dataset.c = c; l.style.setProperty('--k', k++); return l; }))); });
+    e.replaceChildren(boite('span', 'fx-lu', txt), v); if (keep) e.append(keep); e.classList.add('rl-sur'); });
+
+  /* ---------- le fil d'or entre les étapes ---------- */
+  const fil = (boiteEl, noms, x) => { if (!boiteEl || noms.length < 2 || !large()) return; boiteEl.classList.add('fil-la'); noms.forEach(n => n.classList.add('fil-n', 'attend'));
+    const s = svg('svg', { class: 'fil-or', 'aria-hidden': 'true', width: 40 }), fond = svg('path', { class: 'fond-f' }), trait = svg('path', { class: 'trait' }), tete = svg('circle', { class: 'tete', r: 5 }), pts = noms.map(() => svg('circle', { r: 5 })); s.append(fond, trait, ...pts, tete); boiteEl.append(s);
+    let Y = [], H = 0; const A = 5;
+    const ou = y => { let i = 0; while (i < Y.length - 1 && y > Y[i + 1]) i++; const a = Y[i], b = Y[i + 1] ?? H; return y < Y[0] || b <= a ? 20 : 20 + Math.sin(Math.PI * (y - a) / (b - a)) * A * (i % 2 ? -1 : 1); };
+    const trace = fin => { let d = `M20 ${Y[0]}`; for (let y = Y[0] + 14; y < fin; y += 14) d += `L${ou(y).toFixed(1)} ${y.toFixed(0)}`; return d + `L${ou(fin).toFixed(1)} ${fin.toFixed(1)}`; };
+    const mesure = () => { const b = boiteEl.getBoundingClientRect(); Y = noms.map(n => { const r = n.getBoundingClientRect(); return r.top - b.top + r.height / 2; }); H = boiteEl.offsetHeight; s.style.left = (x - 20) + 'px'; s.setAttribute('height', H); fond.setAttribute('d', trace(Y.at(-1))); pts.forEach((p, i) => { p.setAttribute('cx', 20); p.setAttribute('cy', Y[i]); }); };
+    let dernier = -1;
+    const maj = () => { const t = innerHeight * .64 - boiteEl.getBoundingClientRect().top, bas = R.scrollHeight - innerHeight - scrollY < 4, fin = cl(bas ? 1e9 : t, Y[0], Y.at(-1)); if (Math.abs(fin - dernier) < .5) return; dernier = fin;
+      trait.setAttribute('d', trace(fin)); trait.style.opacity = t > Y[0] || bas ? 1 : 0; tete.style.opacity = t > Y[0] && fin < Y.at(-1) ? 1 : 0; tete.setAttribute('cx', ou(fin)); tete.setAttribute('cy', fin);
+      noms.forEach((n, i) => { const on = bas || t >= Y[i] - 2; n.classList.toggle('attend', !on); pts[i].classList.toggle('on', on); }); };
+    mesure(); maj(); new ResizeObserver(() => { mesure(); dernier = -1; maj(); }).observe(boiteEl); ScrollTrigger.create({ trigger: boiteEl, start: 'top bottom', end: 'bottom top', onUpdate: maj }); addEventListener('load', () => { mesure(); dernier = -1; maj(); }); };
+  fil($('#booking'), $$('#booking .sh .fil-n'), 10);
+
+  /* ---------- la comète d'or ---------- */
+  $$('[data-tour]').forEach(b => { const t = boite('span', 'tour-or'); b.replaceWith(t); t.append(b);
+    const s = svg('svg', { 'aria-hidden': 'true', focusable: 'false' }), g = svg('g', {}), r = [svg('rect', {})]; s.append(r[0], g); t.append(s);
+    const trait = (o, l, a, d, clair) => { const e = svg('rect', { pathLength: 100, 'stroke-dasharray': `${d} ${100 - d}` }); e.style.cssText = `--o:${o};--l:${l};--a:${a}`; if (clair) e.setAttribute('class', 'clair'); g.append(e); r.push(e); };
+    for (let i = 0; i < 7; i++) trait(10 + i * 2, 7, .028, 15 - i * 2); for (let i = 0; i < 16; i++) trait(i * 1.5, 1.6 + i * .06, (.05 + i * .012).toFixed(3), 25 - i * 1.5, i > 10);
+    const taille = () => { const w = t.offsetWidth + 14, h = t.offsetHeight + 14; s.setAttribute('width', w); s.setAttribute('height', h); r.forEach(e => { e.setAttribute('x', 1); e.setAttribute('y', 1); e.setAttribute('width', Math.max(0, w - 2)); e.setAttribute('height', Math.max(0, h - 2)); e.setAttribute('rx', 2); }); };
+    taille(); new ResizeObserver(taille).observe(t);
+    let fin = 0; ScrollTrigger.create({ trigger: t, start: 'top 90%', end: 'bottom 10%', onToggle: st => { clearTimeout(fin); t.classList.toggle('va', st.isActive); if (st.isActive) fin = setTimeout(() => t.classList.remove('va'), 7800); } }); });
+
+  /* ---------- tracés, photo ---------- */
+  $$('.step').forEach(s => unefois(s, () => draw($('.num path', s), .8, .2), 12));
+  unefois($('.rdv-hero .photo'), p => p.classList.add('in'), 5);
+
+  /* ---------- PRELOADER court ---------- */
+  const loader = $('#loader'), msg = $('#loader-msg');
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } }); window.__intro = intro;
+  intro.fromTo('#loader .mark', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7 }, 0);
+  intro.to('#loader .c', { opacity: 1, duration: .3, stagger: .045, ease: 'none' }, .25);
+  const traitEl = $('#trait'), trait = { p: 0 };
+  intro.to(trait, { p: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: () => traitEl.style.setProperty('--p', trait.p.toFixed(4)) }, .2);
+  intro.call(() => msg.textContent = 'ton fauteuil est prêt', null, 1.0);
+  const clip = { t: 100, b: 100 };
+  const setClip = () => loader.style.clipPath = `polygon(-300% 0%, ${clip.t}% 0%, ${clip.b}% 100%, -300% 100%)`;
+  intro.to('#loader .loader-bottom, #loader .mark', { opacity: 0, duration: .3 }, 1.5);
+  intro.to(clip, { b: -60, duration: 1.1, ease: 'power3.inOut', onUpdate: setClip }, 1.6);
+  intro.to(clip, { t: -10, duration: 1.1, ease: 'power3.inOut', onUpdate: setClip }, 1.75);
+  intro.to('#nav', { opacity: 1, duration: .8 }, 2.0);
+  intro.call(() => { $('#brand-txt').classList.add('va'); $$('.rdv-hero .fx-k').forEach(k => k.classList.add('va')); heroTitre.classList.add('va'); }, null, 2.0);
+  intro.call(() => heroManif.classList.add('va'), null, 2.5);
+  intro.call(() => $$('.rdv-hero .ecrit').forEach((t, i) => { t.style.setProperty('--dl', (i * .16).toFixed(2) + 's'); t.classList.add('va'); }), null, 2.8);
+  intro.call(() => { loader.remove(); lenis.start(); ScrollTrigger.refresh(); }, null, 2.7);
+  const abrege = () => { if (intro.time() < 1.5) intro.seek(1.5); };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(n => addEventListener(n, abrege, { passive: true, once: true }));
+
+  /* ---------- header, ton du fond, filets ---------- */
+  const nav = $('#nav'); ScrollTrigger.create({ trigger: '.rdv-hero', start: 'bottom 80px', onEnter: () => nav.classList.add('solid'), onLeaveBack: () => nav.classList.remove('solid') });
+  const nappes = $$('.fond i'); const ton = t => nappes.forEach(n => n.classList.toggle('on', n.dataset.f === t));
+  $$('[data-ton]').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 60%', onToggle: s => { if (s.isActive) ton(sec.dataset.ton); } }));
+  $$('.rule').forEach(r => gsap.to(r, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: r, start: 'top 88%' } }));
+
+  /* ---------- footer ---------- */
+  $$('footer .giant .c').forEach((c, i) => c.style.setProperty('--k', i));
+  unefois($('footer .giant'), g => g.classList.add('va'), 2);
+  gsap.fromTo('footer .giant', { yPercent: 14 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  addEventListener('load', () => ScrollTrigger.refresh());
+
+  if (/[?&]debug/.test(location.search)) { const box = boite('div', '', ''); box.id = 'fps'; D.body.append(box); let last = performance.now(), frames = [], pire = 0;
+    const tick = t => { const d = t - last; last = t; frames.push(d); if (d > pire) pire = d; if (frames.length >= 30) { const moy = frames.reduce((a, b) => a + b) / frames.length; box.textContent = `${(1000 / moy).toFixed(0)} fps · ${moy.toFixed(1)} ms/image · pire ${pire.toFixed(0)} ms`; frames = []; pire = 0; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+})();
+</script>
+</body>
+</html>

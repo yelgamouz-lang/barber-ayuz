@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Ayuz — Barbier de quartier</title>
+<meta name="description" content="Barber Ayuz : dégradés, coupes ciseaux, rasage serviette chaude. Sans rendez-vous avant midi, sur réservation après.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:title" content="Barber Ayuz — Barbier de quartier">
+<meta property="og:description" content="Dégradés, coupes ciseaux, rasage serviette chaude. Sans rendez-vous avant midi, sur réservation après.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c0b0a'/%3E%3Cpath d='M29 7C36 11 38 22 32 30 26 38 10 38 5 28 0 18 8 6 20 5c6-.4 10 1 12 4' fill='none' stroke='%23c9a45c' stroke-width='1.8' stroke-linecap='round'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23e3c98f'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=78" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<!-- Tailwind compilé en statique (tailwind.css, voir build/) : pas de runtime, donc aucun re-scan du DOM pendant les animations -->
+<link rel="stylesheet" href="tailwind.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Barber Ayuz","description":"Dégradés, coupes ciseaux, rasage serviette chaude. Sans rendez-vous avant midi, sur réservation après.","address":{"@type":"PostalAddress","streetAddress":"12 rue des Barbiers","addressLocality":"Centre-ville","addressCountry":"FR"},"openingHours":["Tu-Th 10:00-20:00","Fr 10:00-22:00","Sa-Su 10:00-20:00"],"priceRange":"19 € - 32 €","image":"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80"}
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="fond" aria-hidden="true"><i data-f="noir" class="on"></i><i data-f="gris"></i><i data-f="brun"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= PRELOADER ================= -->
+<div id="loader" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 40 40">
+    <path d="M 29 7 C 36 11, 38 22, 32 30 C 26 38, 10 38, 5 28 C 0 18, 8 6, 20 5 C 26 4.6, 30 6, 32 9" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="20" y="27" text-anchor="middle" style="font-family:var(--f-title);font-size:22px;fill:#e3c98f">A</text>
+  </svg>
+  <div class="loader-title title" data-lettres>BARBER<span class="gap"> </span>AYUZ</div>
+  <div class="loader-bottom">
+    <div class="counter">
+      <svg viewBox="0 0 200 96"><path id="counter-oval" d="M 112 18 C 150 10, 192 30, 184 54 C 176 80, 110 92, 60 86 C 20 82, 6 58, 18 40 C 32 20, 88 8, 136 14 C 160 17, 170 26, 168 30"/></svg>
+      <div class="num"><span id="pct">0</span>%</div>
+    </div>
+    <div class="trait" id="trait"></div>
+    <div class="tape dark sm msg" id="loader-msg">on chauffe les serviettes…</div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="nav fixed top-0 inset-x-0 z-[7000] grid items-center" id="nav">
+  <a href="#top" class="brand" aria-label="Barber Ayuz — accueil">
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M 29 7 C 36 11, 38 22, 32 30 C 26 38, 10 38, 5 28 C 0 18, 8 6, 20 5 C 26 4.6, 30 6, 32 9"/>
+      <text x="20" y="27" text-anchor="middle">A</text>
+    </svg>
+    <span class="ecrit" id="brand-txt">Barber Ayuz</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#services" data-spy="services" data-rl>Prestations<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="#barbers" data-spy="barbers" data-rl>Barbiers<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="#shop" data-spy="shop" data-rl>Le salon<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+    <a href="#visit" data-spy="visit" data-rl>Visite<svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M1 5 C 20 2, 40 7, 79 3"/></svg></a>
+  </nav>
+  <div class="nav-right">
+    <a href="rendez-vous.html" class="btn sm"><span>Prendre rendez-vous</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="close hand" id="menu-close">fermer ×</button>
+  <a href="#services">Prestations</a>
+  <a href="#barbers">Barbiers</a>
+  <a href="#shop">Le salon</a>
+  <a href="#visit">Visite</a>
+  <a href="rendez-vous.html" class="btn" style="align-self:flex-start;margin-top:20px"><span>Prendre rendez-vous</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" data-ton="noir">
+  <div class="slides">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=78" alt="Rasage au coupe-chou" fetchpriority="high" decoding="async">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1800&q=78" alt="Dégradé au rasoir" decoding="async">
+    <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=1800&q=78" alt="Taille de barbe aux ciseaux" decoding="async">
+  </div>
+  <h1 class="hero-title title" data-lettres aria-label="Barber Ayuz">BARBER<span class="gap"> </span>AYUZ</h1>
+  <div class="hero-tapes tape-stack">
+    <span class="tape ecrit">Barber Ayuz — Barbier</span>
+    <span class="tape dark ecrit">Dégradés, coupes ciseaux, serviettes chaudes</span>
+    <span class="tape ecrit">12 rue des Barbiers, Centre-ville</span>
+    <span class="tape dark ecrit">Sans rendez-vous avant midi</span>
+    <span class="tape ecrit">Sur réservation après 12h</span>
+  </div>
+  <div class="hero-cta">
+    <div class="free hand"><svg viewBox="0 0 34 40"><path class="draw" d="M4 2 C 2 16, 8 30, 24 34 M 17 30 L 25 35 L 20 26"/></svg><span class="ecrit">2 fauteuils libres</span></div>
+    <div class="row">
+      <a href="#services" class="btn ghost"><span>Voir les prestations</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8l5 5 5-5"/></svg></i></a>
+      <a href="rendez-vous.html" class="btn" data-tour><span>Prendre rendez-vous</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services bloc wrap shade" id="services" data-ton="gris">
+  <div class="rule"></div>
+  <div class="sec-head">
+    <div class="eyebrow fx-k">Prestations</div>
+    <p class="manifesto" data-fx="6">Barber Ayuz est le barbier du quartier. <em>Sept barbiers, six fauteuils</em> et une seule règle : personne ne quitte le fauteuil tant que la coupe n'est pas parfaite. Réserve, ou passe <em>avant midi</em>.</p>
+  </div>
+  <div class="list rn-la" id="services-list">
+    <div class="srow">
+      <div><h3 class="fil-n">Coupe classique</h3><p class="mots">Ciseaux sur le dessus, tondeuse sur les côtés, nuque rasée à la mousse chaude.</p></div>
+      <div class="dur mots">40 min</div>
+      <a href="rendez-vous.html?p=coupe" class="book" data-rl>choisir <span>→</span></a>
+      <div class="price"><b data-n="28" data-s=" €">28 €</b></div>
+    </div>
+    <div class="srow">
+      <div><h3 class="fil-n">Dégradé <span class="tape sm ecrit" style="--rot:-1deg">le plus demandé</span></h3><p class="mots">Fondu à la peau au shaver, contours tracés au rasoir.</p></div>
+      <div class="dur mots">45 min</div>
+      <a href="rendez-vous.html?p=degrade" class="book" data-rl>choisir <span>→</span></a>
+      <div class="price"><b data-n="32" data-s=" €">32 €</b></div>
+    </div>
+    <div class="srow">
+      <div><h3 class="fil-n">Rasage serviette chaude <span class="tape dark sm ecrit" style="--rot:.8deg">complet le vendredi</span></h3><p class="mots">Trois serviettes chaudes, deux passages au coupe-chou, serviette froide pour finir.</p></div>
+      <div class="dur mots">35 min</div>
+      <a href="rendez-vous.html?p=barbe" class="book" data-rl>choisir <span>→</span></a>
+      <div class="price"><b data-n="26" data-s=" €">26 €</b></div>
+    </div>
+    <div class="srow">
+      <div><h3 class="fil-n">Barbe &amp; contours</h3><p class="mots">Taillée aux ciseaux, contours au rasoir, finition à l'huile.</p></div>
+      <div class="dur mots">25 min</div>
+      <a href="rendez-vous.html?p=barbe" class="book" data-rl>choisir <span>→</span></a>
+      <div class="price"><b data-n="19" data-s=" €">19 €</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENDREDI : l'image grandit ================= -->
+<section class="friday" id="friday" data-ton="noir">
+  <div class="head">
+    <div class="rule" style="width:40vw;margin-bottom:22px"></div>
+    <div class="eyebrow fx-k" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Centre-ville,</span><span style="padding-left:13px">Quartier des Barbiers</span></div>
+  </div>
+  <div class="frame">
+    <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=1800&q=78" alt="Dégradé à la tondeuse" loading="lazy" decoding="async">
+    <i class="lum"></i>
+  </div>
+  <div class="ftitle" data-lettres>Vendredi soir</div>
+  <p class="fcap">Six fauteuils, <em>une seule playlist</em> et la file jusque dans la rue.</p>
+  <div class="scroll hand"><span class="ecrit">Scroll, entre et</span><svg viewBox="0 0 40 44"><path class="draw" d="M4 2 C 10 20, 20 34, 36 38 M 28 34 l 9 4 -4 -9"/></svg></div>
+</section>
+
+<!-- ================= BARBIERS ================= -->
+<section class="barbers bloc wrap shade" id="barbers" style="padding-top:60px" data-ton="gris">
+  <div class="rule"></div>
+  <div class="bhead">
+    <h2 class="h2" data-fx="cine" data-souligne>Barbiers <span class="count"><svg viewBox="0 0 56 46"><path class="draw" d="M 34 6 C 48 8, 56 20, 48 34 C 40 46, 14 46, 6 32 C -2 18, 12 4, 28 4 C 36 4, 42 8, 44 12"/></svg>5</span></h2>
+    <div class="pick hand"><span class="ecrit">Choisis ton barbier ou prends le prochain fauteuil libre</span><svg viewBox="0 0 36 44"><path class="draw" d="M6 2 C 4 18, 10 32, 28 36 M 20 31 l 9 5 -4 -10"/></svg></div>
+  </div>
+  <div class="bgrid">
+    <article class="card big" style="--c:0">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&q=78" alt="Ayuz, le salon" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Ayuz</span><span class="tape dark sm ecrit">Coupes ciseaux · libre à 14:40</span></div>
+      <a href="rendez-vous.html?b=Ayuz" class="book btn sm"><span>Choisir Ayuz</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    </article>
+    <article class="card tall" style="--c:2">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=1100&q=78" alt="Mehdi" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Mehdi</span><span class="tape dark sm ecrit">Barbes &amp; contours · libre à 16:20</span></div>
+      <a href="rendez-vous.html?b=Mehdi" class="book btn sm"><span>Choisir Mehdi</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    </article>
+    <article class="card" style="--c:0">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=1100&q=78" alt="Yassine" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Yassine</span><span class="tape dark sm ecrit">Dégradés · au fauteuil jusqu'à 15:10</span></div>
+      <a href="rendez-vous.html?b=Yassine" class="book btn sm"><span>Choisir Yassine</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    </article>
+    <article class="card" style="--c:1">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=1100&q=78" alt="Karim" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Karim</span><span class="tape dark sm ecrit">Rasages serviette chaude · libre maintenant</span></div>
+      <a href="rendez-vous.html?b=Karim" class="book btn sm"><span>Choisir Karim</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+    </article>
+  </div>
+  <div class="bgrid" style="grid-template-rows:46vh;margin-top:10px">
+    <article class="card" style="--c:0">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1100&q=78" alt="Sami" loading="lazy" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Sami</span><span class="tape dark sm ecrit">Ciseaux · repos aujourd'hui</span></div>
+    </article>
+    <article class="card any rv" style="--c:1">
+      <h4 data-fx="6" data-souligne>n'importe quel barbier,<br><em>prochain fauteuil libre</em></h4>
+      <div>
+        <p class="mots">Karim est libre maintenant. Passe avant midi ou réserve un horaire.</p>
+        <a href="rendez-vous.html" class="btn" style="margin-top:28px"><span>Prochain fauteuil libre</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+      </div>
+    </article>
+    <article class="card" style="--c:2">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1536520002442-39764a41e987?w=1100&q=78" alt="Le salon" loading="lazy" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Le salon</span><span class="tape dark sm ecrit">Six fauteuils, un banc, une playlist</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= LE SALON (blanc neige) ================= -->
+<section class="shop bloc wrap neige" id="shop" data-ton="gris">
+  <div class="rule" style="width:84%"></div>
+  <div class="sec-head">
+    <div class="eyebrow fx-k">Le salon</div>
+    <p class="manifesto" data-fx="5">Ouvert en 2016 avec deux fauteuils et un miroir récupéré dans un vieux salon fermé. Le banc près de la porte n'est jamais vide le samedi, et la plupart des habitués reviennent toutes les trois semaines.</p>
+  </div>
+  <div class="grid">
+    <figure class="photo">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=1100&q=78" alt="Fauteuil n°1" loading="lazy" decoding="async"><i class="lum"></i></div>
+      <div class="tags"><span class="tape ecrit">Fauteuil n° 1</span><span class="tape dark ecrit">venu avec le miroir</span><span class="tape ecrit">toujours près de la fenêtre</span></div>
+    </figure>
+    <div class="points">
+      <div class="pt rv">
+        <div class="ltr hand"><svg viewBox="0 0 44 44"><path class="draw" d="M 30 5 C 40 8, 44 20, 38 30 C 32 40, 12 42, 5 30 C -1 20, 6 6, 20 4 C 26 3, 30 5, 32 7"/></svg>A</div>
+        <div><h4 data-fx="6" data-souligne>Comment le premier <em>fauteuil</em> a commencé</h4><p class="mots">Deux fauteuils, un miroir et une liste d'habitués de l'ancien salon. La deuxième année on a ajouté un troisième fauteuil et un chauffe-serviettes, et les rasages ont commencé à afficher complet le vendredi.</p></div>
+      </div>
+      <div class="pt rv">
+        <div class="ltr hand"><svg viewBox="0 0 44 44"><path class="draw" d="M 30 5 C 40 8, 44 20, 38 30 C 32 40, 12 42, 5 30 C -1 20, 6 6, 20 4 C 26 3, 30 5, 32 7"/></svg>B</div>
+        <div><h4 data-fx="6" data-souligne>Une seule <em>exigence</em></h4><p class="mots">Chaque nouveau barbier passe un mois sur les dégradés et les contours avant de prendre ses propres clients. Tout le monde coupe de la même façon : tu peux changer de barbier et garder la même coupe.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="chiffres rn-la">
+    <div class="rv" style="--k:0"><b data-n="2016">2016</b><span class="mots">année d'ouverture</span></div>
+    <div class="rv" style="--k:1"><b data-n="6">6</b><span class="mots">fauteuils, un banc</span></div>
+    <div class="rv" style="--k:2"><b data-n="3" data-s=" sem.">3 sem.</b><span class="mots">entre deux visites d'un habitué</span></div>
+  </div>
+</section>
+
+<!-- ================= BANDEAU ================= -->
+<section class="band" id="band" data-ton="noir">
+  <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1800&q=78" alt="" loading="lazy" decoding="async">
+  <div class="inner">
+    <div class="lines title">
+      <span class="l" data-fx="cine">Assieds-toi</span>
+      <span class="l" data-fx="cine">et laisse-nous</span>
+      <span class="l" data-fx="cine">faire</span>
+      <span class="l" data-fx="cine"><svg viewBox="0 0 60 26"><path class="draw" d="M2 14 C 20 12, 36 12, 54 13 M 44 5 l 12 8 -12 8"/></svg>le reste</span>
+    </div>
+    <a href="#visit" class="btn cta rv"><span>Nous trouver</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8l5 5 5-5"/></svg></i></a>
+  </div>
+</section>
+
+<!-- ================= VISITE ================= -->
+<section class="visit bloc wrap shade" id="visit" data-ton="gris">
+  <div class="rule" style="width:94%"></div>
+  <div class="sec-head">
+    <div class="eyebrow fx-k">Visite</div>
+    <p class="manifesto" data-fx="6">Réserve en ligne, ou passe <em>avant midi</em>. On est rue des Barbiers, à deux minutes à pied de la place centrale.</p>
+  </div>
+  <div class="grid">
+    <form class="booking" id="booking" novalidate>
+      <div class="step rv">
+        <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>1</span><span class="fil-n">Prestation</span></div>
+        <div class="pills" id="pills">
+          <button type="button" class="pill pop" style="--k:0" data-name="Coupe classique" data-price="28"><span>Coupe classique</span><span class="p">28&nbsp;€</span></button>
+          <button type="button" class="pill pop sel" style="--k:1" data-name="Dégradé" data-price="32"><span>Dégradé</span><span class="p">32&nbsp;€</span></button>
+          <button type="button" class="pill pop" style="--k:2" data-name="Rasage serviette chaude" data-price="26"><span>Rasage serviette chaude</span><span class="p">26&nbsp;€</span></button>
+          <button type="button" class="pill pop" style="--k:3" data-name="Barbe & contours" data-price="19"><span>Barbe &amp; contours</span><span class="p">19&nbsp;€</span></button>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>2</span><span class="fil-n">Barbier</span></div>
+        <div class="avatars" id="avatars">
+          <button type="button" class="av pop" style="--k:0" data-name="le prochain barbier libre"><span class="ring any">n'imp.</span><span class="nm">n'importe</span></button>
+          <button type="button" class="av pop" style="--k:1" data-name="Ayuz"><span class="ring"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Ayuz</span></button>
+          <button type="button" class="av pop sel" style="--k:2" data-name="Yassine"><span class="ring"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Yassine</span></button>
+          <button type="button" class="av pop" style="--k:3" data-name="Karim"><span class="ring"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Karim</span></button>
+          <button type="button" class="av pop" style="--k:4" data-name="Mehdi"><span class="ring"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=200&h=200&fit=crop&q=70" alt=""><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Mehdi</span></button>
+          <button type="button" class="av pop" style="--k:5" data-name="Sami"><span class="ring"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=200&h=200&fit=crop&q=70" alt="" loading="lazy"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" pathLength="1"/></svg></span><span class="nm">Sami</span></button>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>3</span><span class="fil-n">Horaire</span></div>
+        <div class="days" id="days">
+          <button type="button" class="sel" data-day="aujourd'hui" data-rl>Aujourd'hui</button>
+          <button type="button" data-day="demain" data-rl>Demain</button>
+          <button type="button" data-day="jeudi 12" data-rl>Jeu 12</button>
+        </div>
+        <div class="slots" id="slots">
+          <button type="button" class="slot pop past" style="--k:0" disabled>13:30<svg viewBox="0 0 80 10" preserveAspectRatio="none"><path d="M2 6 C 20 2, 50 8, 78 4"/></svg></button>
+          <button type="button" class="slot pop sel" style="--k:1">14:40</button>
+          <button type="button" class="slot pop" style="--k:2">15:10</button>
+          <button type="button" class="slot pop" style="--k:3">16:20</button>
+          <button type="button" class="slot pop" style="--k:4">17:00</button>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="sh"><span class="num"><svg viewBox="0 0 38 38"><path class="draw" d="M 26 4 C 34 6, 38 16, 33 26 C 28 35, 10 36, 4 26 C -1 17, 6 5, 18 4 C 22 3.6, 26 4.5, 28 6"/></svg>4</span><span class="fil-n">Toi</span></div>
+        <div class="you">
+          <div><label for="name" class="fx-k">Prénom</label><input id="name" name="name" type="text" placeholder="Ton prénom" autocomplete="given-name" required></div>
+          <div><label for="phone" class="fx-k">Téléphone</label><input id="phone" name="phone" type="tel" placeholder="+33 6 __ __ __ __" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="summary hand ecrit" id="summary" aria-live="polite">Dégradé avec Yassine, aujourd'hui à 14:40 — <b>32&nbsp;€</b></div>
+        <a href="rendez-vous.html?p=degrade&b=Yassine" class="btn" data-tour id="go-rdv"><span>Choisir mon créneau</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg></i></a>
+        <p class="fine mots">On te confirme par SMS. Sans acompte, annulation libre.</p>
+      </div>
+    </form>
+    <aside class="mapbox">
+      <div class="map">
+        <!-- Carte de démonstration en couleur : remplacer bbox par les vraies coordonnées -->
+        <iframe title="Plan" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.3360%2C48.8540%2C2.3480%2C48.8600&amp;layer=mapnik"></iframe>
+        <svg class="pin" viewBox="0 0 74 74"><path class="draw" d="M 50 10 C 66 14, 72 36, 60 54 C 48 72, 16 70, 8 50 C 0 30, 14 8, 36 6 C 44 5.4, 50 8, 54 12"/><circle cx="37" cy="37" r="4"/></svg>
+      </div>
+      <div class="addr">
+        <span class="mots">12 rue des Barbiers, Centre-ville</span>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" data-rl>Ouvrir dans Google Maps <span>↗</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER (Tailwind, fond brun / or) ================= -->
+<footer class="mt-10 overflow-hidden bg-gradient-to-b from-brun-800 to-brun-900 text-neige border-t border-or/40" data-ton="brun">
+  <div class="wrap grid grid-cols-1 md:grid-cols-2 gap-12 pt-12 pb-16">
+    <div>
+      <div class="free-foot font-semibold leading-none text-neige" data-fx="6">2 fauteuils <em>libres</em></div>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="https://wa.me/33600000000" target="_blank" rel="noopener" class="btn"><span>Écrire sur WhatsApp</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+        <a href="tel:+33600000000" class="btn ghost"><span>Appeler le salon</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></i></a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-[15px] leading-relaxed">
+      <div class="rv" style="--k:0"><h5 class="text-or-light font-hand text-2xl mb-2 ecrit">Visite</h5><p class="mots">12 rue des Barbiers<br>Centre-ville<br>Sans rendez-vous avant midi,<br>sur réservation après</p></div>
+      <div class="rv" style="--k:1"><h5 class="text-or-light font-hand text-2xl mb-2 ecrit">Horaires</h5><p class="mots">Mar–Dim 10:00–20:00<br>Vendredi jusqu'à 22:00</p></div>
+      <div class="rv" style="--k:2"><h5 class="text-or-light font-hand text-2xl mb-2 ecrit">Suivre</h5><a class="block" href="#" data-rl>Instagram ↗</a><a class="block" href="#" data-rl>TikTok ↗</a><a class="block" href="https://maps.google.com" target="_blank" rel="noopener" data-rl>Google Maps ↗</a></div>
+    </div>
+  </div>
+  <div class="foot-bar border-t border-or/30 flex flex-wrap justify-between items-center gap-5 py-5 text-sm font-medium">
+    <div class="flex gap-8"><a href="#top" data-rl>Haut de page ↑</a><a href="#services" data-rl>Prestations</a><a href="#barbers" data-rl>Barbiers</a></div>
+    <span class="text-neige/70 font-normal">©2026 Barber Ayuz</span>
+    <span class="text-neige/70 font-normal">Confidentialité · Crédits</span>
+  </div>
+  <div class="giant title wrap pt-10" data-lettres aria-hidden="true">Barber<span class="gap"> </span>Ayuz</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const D = document, R = D.documentElement;
+  const $ = (s, r = D) => r.querySelector(s);
+  const $$ = (s, r = D) => [...r.querySelectorAll(s)];
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const anim = R.classList.contains('js') && window.gsap && window.ScrollTrigger && window.Lenis;
+  const souris = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const large = () => innerWidth >= 900;
+  const boite = (b, c, ...e) => { const s = D.createElement(b); if (c) s.className = c; s.append(...e); return s; };
+  const NS = 'http://www.w3.org/2000/svg', svg = (t, a) => { const e = D.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const textes = (root, skip = '.tape,svg,.count,.sl,.fx-lu') => { const T = [], w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode; if (t.data.trim() && !t.parentElement.closest(skip)) T.push(t); } return T; };
+
+  /* ---------- menu mobile et liens (fonctionnent même sans animation) ---------- */
+  const menu = $('#mobile-menu'), burger = $('#burger');
+  const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  burger.addEventListener('click', () => { menu.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); });
+  $('#menu-close').addEventListener('click', closeMenu);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ---------- réservation ---------- */
+  const state = { service: 'Dégradé', price: 32, barber: 'Yassine', day: "aujourd'hui", slot: '14:40' };
+  const summary = $('#summary');
+  const slugs = { 'Coupe classique': 'coupe', 'Dégradé': 'degrade', 'Rasage serviette chaude': 'barbe', 'Barbe & contours': 'barbe' };
+  const go = $('#go-rdv');
+  const render = () => { if (go) go.href = `rendez-vous.html?p=${slugs[state.service] || 'coupe'}&b=${encodeURIComponent(state.barber)}`; summary.innerHTML = `${state.service} avec ${state.barber}, ${state.day} à ${state.slot} — <b>${state.price}&nbsp;€</b>`; if (anim) gsap.fromTo(summary, { opacity: .4 }, { opacity: 1, duration: .5 }); };
+  const choisir = (container, cls, cb) => (b) => { if (!b || b.disabled) return; $$(cls, container).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); cb(b); render(); };
+  const pick = (container, cls, cb) => { const f = choisir(container, cls, cb); container.addEventListener('click', e => f(e.target.closest(cls))); return f; };
+  const pickService = pick($('#pills'), '.pill', b => { state.service = b.dataset.name; state.price = +b.dataset.price; });
+  const pickBarber = pick($('#avatars'), '.av', b => { state.barber = b.dataset.name; });
+  pick($('#days'), 'button', b => { state.day = b.dataset.day; });
+  pick($('#slots'), '.slot', b => { state.slot = b.textContent.trim(); });
+  // un « choisir » sur une prestation ou un barbier pré-remplit le formulaire
+  $$('[data-service]').forEach(a => a.addEventListener('click', () => pickService($$('#pills .pill').find(p => p.dataset.name === a.dataset.service))));
+  $$('[data-barber]').forEach(a => a.addEventListener('click', () => pickBarber($$('#avatars .av').find(p => p.dataset.name === a.dataset.barber))));
+  $('#booking').addEventListener('submit', e => {
+    e.preventDefault(); const name = $('#name'), phone = $('#phone'); let ok = true;
+    [name, phone].forEach(i => { const bad = !i.value.trim() || (i === phone && i.value.replace(/\D/g, '').length < 9); i.classList.toggle('ko', bad); if (bad) ok = false; });
+    if (!ok) { summary.textContent = 'Dis-nous ton prénom et un numéro pour confirmer.'; return; }
+    summary.textContent = `Merci ${name.value.trim()}, on te confirme par SMS.`;
+    const btn = e.submitter || $('#booking .btn'); if (btn) { btn.querySelector('span').textContent = 'Demande envoyée'; btn.setAttribute('disabled', ''); btn.style.opacity = .6; }
+  });
+
+  /* ---------- découpes en lettres (préserve les svg et les espaces) ---------- */
+  const lettres = el => { const U = []; textes(el, 'svg,.sl').forEach(t => { const f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const w = boite('span', 'w'); [...m].forEach(ch => { const c = boite('span', 'c', ch); U.push(c); w.append(c); }); f.append(w); });
+      t.replaceWith(f); }); return U; };
+  $$('[data-lettres]').forEach(el => lettres(el));
+  const fitTitles = () => { $$('.hero-title, #loader .loader-title, footer .giant').forEach(el => { el.style.fontSize = ''; const base = parseFloat(getComputedStyle(el).fontSize), avail = el.clientWidth;
+      const need = [...el.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0) + avail * 0.06; if (need > avail) el.style.fontSize = (base * avail / need) + 'px'; }); };
+  fitTitles(); if (D.fonts) D.fonts.ready.then(fitTitles); addEventListener('resize', fitTitles);
+
+  if (!anim) { const l = $('#loader'); l && l.remove(); R.classList.remove('js'); $$('a[href^="#"]').forEach(a => a.addEventListener('click', closeMenu)); return; }
+
+  /* ======================================================================
+     À partir d'ici : les animations (html.js seulement)
+     ====================================================================== */
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ force3D: true });
+  const prepDraw = p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return L; };
+  $$('path.draw').forEach(prepDraw);
+  const draw = (p, dur = .9, delay = 0) => p && gsap.to(p, { strokeDashoffset: 0, duration: dur, delay, ease: 'power2.inOut' });
+  const unefois = (el, cb, marge = 14) => el && ScrollTrigger.create({ trigger: el, start: `top ${100 - marge}%`, once: true, onEnter: () => cb(el) });
+
+  /* ---------- Lenis ---------- */
+  const lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: .95 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  R.classList.add('lenis'); lenis.stop();
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const t = $(id); if (!t) return;
+    e.preventDefault(); closeMenu(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -10, duration: 1.4 }); }));
+
+  /* ---------- titres ---------- */
+  const coupe = (h, parLettres) => { h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' ')); const U = [];
+    textes(h).forEach(t => { const accent = !!t.parentElement.closest('em'), f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const s = boite('span', 'fx-m');
+        if (parLettres) [...m].forEach(c => { const l = boite('span', 'fx-u', c); s.append(l); U.push(l); }); else { s.textContent = m; if (accent) s.classList.add('cote'); U.push(s); } f.append(s); });
+      t.replaceWith(f); }); return U; };
+  // 6 · les mots arrivent en grand puis se posent
+  const six = h => { const U = coupe(h, false), W = R.clientWidth - 6;
+    const P = U.map(u => { const r = u.getBoundingClientRect(); return { g: Math.max(0, r.left - 6), d: Math.max(0, W - r.right), w: Math.max(1, r.width), e: parseFloat(getComputedStyle(u).fontSize) }; });
+    h.classList.add('fx-6'); let g = 0, c = 0; const nb = U.filter(u => u.classList.contains('cote')).length, nbg = U.length - nb;
+    h.style.setProperty('--dk', Math.min(110, 1600 / Math.max(1, nbg)).toFixed(0) + 'ms'); h.style.setProperty('--dk2', Math.min(75, 900 / Math.max(1, nb)).toFixed(0) + 'ms');
+    U.forEach((u, i) => { const p = P[i];
+      if (u.classList.contains('cote')) { const s = (c < nb / 2 ? -1 : 1) * (nb === 1 ? -1 : 1); u.style.setProperty('--d', s * Math.min(2.6 * p.e, s < 0 ? p.g : p.d) + 'px'); u.style.setProperty('--k', c++); }
+      else { u.style.setProperty('--k', g++); u.style.setProperty('--f', Math.min(1.65, Math.max(1.2, 1 + 120 / p.w), 1 + 2 * Math.min(p.g, p.d) / p.w).toFixed(3)); } });
+    unefois(h, () => h.classList.add('va'), 12); };
+  // 5 · les lettres s'allument avec la descente, chaque mot monte
+  const cinq = h => { const U = coupe(h, true), M = $$('.fx-m', h); h.classList.add('fx-5');
+    gsap.set(M, { y: '.34em' });
+    gsap.to(U, { opacity: 1, stagger: { each: .9 / U.length }, ease: 'none', scrollTrigger: { trigger: h, start: 'top 92%', end: 'top 48%', scrub: .4 } });
+    gsap.to(M, { y: 0, stagger: { each: .6 / M.length }, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 92%', end: 'top 52%', scrub: .4 } }); };
+  // cinéma · chaque lettre arrive de dessous, tournée et floue
+  const cine = (h, marge = 12) => { const U = lettres(h); h.classList.add('cine'); U.forEach((c, i) => c.style.setProperty('--k', i)); h.style.setProperty('--dk', Math.min(36, 1100 / Math.max(1, U.length)).toFixed(0) + 'ms'); unefois(h, () => h.classList.add('va'), marge); };
+  // soulignement dessiné à la main
+  const souligne = h => { h.classList.add('sl-la'); const s = svg('svg', { class: 'sl', viewBox: '0 0 100 8', preserveAspectRatio: 'none', 'aria-hidden': 'true' }), p = svg('path', { d: 'M1 5 C 18 1, 40 7, 60 4 S 90 2, 99 4' }); s.append(p); h.append(s);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; unefois(h, () => gsap.to(p, { strokeDashoffset: 0, duration: 1.1, delay: .5, ease: 'power2.inOut' }), 10); };
+  $$('[data-fx="6"]').forEach(six);
+  $$('[data-fx="5"]').forEach(cinq);
+  $$('[data-fx="cine"]').forEach(h => cine(h));
+  $$('[data-souligne]').forEach(souligne);
+  $$('h2,h3,h4').filter(h => !h.dataset.fx && !h.closest('.fx-6,.fx-5,.cine') && h.textContent.trim()).forEach((h, i) => (i % 2 ? cinq : six)(h));
+
+  /* ---------- phrases, lignes, montées, écritures ---------- */
+  $$('.mots').forEach(c => { let k = 0; textes(c).forEach(t => { const f = D.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(m => { if (!m) return; if (!m.trim()) { f.append(m); return; } const s = boite('span', 'mo', m); s.style.setProperty('--k', k++); f.append(s); }); t.replaceWith(f); });
+    unefois(c, () => c.classList.add('va'), 10); });
+  $$('.fx-k').forEach(k => unefois(k, () => k.classList.add('va'), 8));
+  $$('.rv').forEach(r => unefois(r, () => r.classList.add('va'), 10));
+  $$('.pop').forEach(r => unefois(r.parentElement, () => r.classList.add('va'), 12));
+  // les textes manuscrits s'écrivent ; dans un même bloc, l'un après l'autre
+  $$('.ecrit').forEach(t => { if (t.closest('.hero,.nav,#summary,.friday')) return;
+    const grp = t.closest('.tags,.card,.photo,.srow,.pick,.rv') || t, freres = $$('.ecrit', grp), i = freres.indexOf(t);
+    t.style.setProperty('--dl', (.35 + Math.max(0, i) * .18).toFixed(2) + 's'); unefois(grp, () => t.classList.add('va'), 12); });
+  unefois($('#summary'), () => $('#summary').classList.add('va'), 10);
+
+  /* ---------- les lettres roulent sous la souris ---------- */
+  if (souris) $$('[data-rl]').forEach(e => { const keep = $('svg', e); const txt = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && n.tagName !== 'SVG')).map(n => n.textContent).join('').trim().replace(/\s+/g, ' ');
+    if (!txt) return; const v = boite('span', 'rl'); v.setAttribute('aria-hidden', 'true'); let k = 0;
+    txt.split(' ').forEach((m, i) => { if (i) v.append(' '); v.append(boite('span', 'rl-m', ...[...m].map(c => { const l = boite('span', 'rl-l', c); l.dataset.c = c; l.style.setProperty('--k', k++); return l; }))); });
+    e.replaceChildren(boite('span', 'fx-lu', txt), v); if (keep) e.append(keep); e.classList.add('rl-sur'); });
+
+  /* ---------- les chiffres roulent ---------- */
+  const roule = (b, i) => { const n = b.dataset.n, v = boite('i', 'rn'); v.setAttribute('aria-hidden', 'true');
+    [...n].forEach((c, j) => { const fin = 20 + +c - (j % 2 ? 10 : 0), col = boite('i', 'rn-r', ...Array.from({ length: fin + 1 }, (_, q) => boite('i', '', String(q % 10)))); col.style.cssText = `--n:${fin};--d:${i * 150 + j * 140}`; v.append(boite('i', 'rn-c', boite('i', 'rn-f', c), col)); });
+    v.append(b.dataset.s || ''); b.replaceChildren(boite('i', 'fx-lu', n + (b.dataset.s || '')), v); };
+  $$('.rn-la').forEach(z => { $$('b[data-n]', z).forEach(roule); unefois(z, () => z.classList.add('va'), 18); });
+
+  /* ---------- le fil d'or ---------- */
+  const fil = (boiteEl, noms, x) => { if (!boiteEl || noms.length < 2 || !large()) return; boiteEl.classList.add('fil-la'); noms.forEach(n => n.classList.add('fil-n', 'attend'));
+    const s = svg('svg', { class: 'fil-or', 'aria-hidden': 'true', width: 40 }), fond = svg('path', { class: 'fond-f' }), trait = svg('path', { class: 'trait' }), tete = svg('circle', { class: 'tete', r: 5 }), pts = noms.map(() => svg('circle', { r: 5 })); s.append(fond, trait, ...pts, tete); boiteEl.append(s);
+    let Y = [], H = 0; const A = 5;
+    const ou = y => { let i = 0; while (i < Y.length - 1 && y > Y[i + 1]) i++; const a = Y[i], b = Y[i + 1] ?? H; return y < Y[0] || b <= a ? 20 : 20 + Math.sin(Math.PI * (y - a) / (b - a)) * A * (i % 2 ? -1 : 1); };
+    const trace = fin => { let d = `M20 ${Y[0]}`; for (let y = Y[0] + 14; y < fin; y += 14) d += `L${ou(y).toFixed(1)} ${y.toFixed(0)}`; return d + `L${ou(fin).toFixed(1)} ${fin.toFixed(1)}`; };
+    const mesure = () => { const b = boiteEl.getBoundingClientRect(); Y = noms.map(n => { const r = n.getBoundingClientRect(); return r.top - b.top + r.height / 2; }); H = boiteEl.offsetHeight; s.style.left = (x - 20) + 'px'; s.setAttribute('height', H); fond.setAttribute('d', trace(Y.at(-1))); pts.forEach((p, i) => { p.setAttribute('cx', 20); p.setAttribute('cy', Y[i]); }); };
+    let dernier = -1;
+    const maj = () => { const t = innerHeight * .64 - boiteEl.getBoundingClientRect().top, bas = R.scrollHeight - innerHeight - scrollY < 4, fin = cl(bas ? 1e9 : t, Y[0], Y.at(-1)); if (Math.abs(fin - dernier) < .5) return; dernier = fin;
+      trait.setAttribute('d', trace(fin)); trait.style.opacity = t > Y[0] || bas ? 1 : 0; tete.style.opacity = t > Y[0] && fin < Y.at(-1) ? 1 : 0; tete.setAttribute('cx', ou(fin)); tete.setAttribute('cy', fin);
+      noms.forEach((n, i) => { const on = bas || t >= Y[i] - 2; n.classList.toggle('attend', !on); pts[i].classList.toggle('on', on); }); };
+    mesure(); maj(); new ResizeObserver(() => { mesure(); dernier = -1; maj(); }).observe(boiteEl); ScrollTrigger.create({ trigger: boiteEl, start: 'top bottom', end: 'bottom top', onUpdate: maj }); addEventListener('load', () => { mesure(); dernier = -1; maj(); }); };
+  fil($('#services-list'), $$('#services-list h3'), 10);
+  fil($('#booking'), $$('#booking .sh .fil-n'), 10);
+
+  /* ---------- la comète d'or autour du bouton principal ---------- */
+  $$('[data-tour]').forEach(b => { const t = boite('span', 'tour-or'); b.replaceWith(t); t.append(b);
+    const s = svg('svg', { 'aria-hidden': 'true', focusable: 'false' }), g = svg('g', {}), r = [svg('rect', {})]; s.append(r[0], g); t.append(s);
+    const trait = (o, l, a, d, clair) => { const e = svg('rect', { pathLength: 100, 'stroke-dasharray': `${d} ${100 - d}` }); e.style.cssText = `--o:${o};--l:${l};--a:${a}`; if (clair) e.setAttribute('class', 'clair'); g.append(e); r.push(e); };
+    for (let i = 0; i < 7; i++) trait(10 + i * 2, 7, .028, 15 - i * 2); for (let i = 0; i < 16; i++) trait(i * 1.5, 1.6 + i * .06, (.05 + i * .012).toFixed(3), 25 - i * 1.5, i > 10);
+    const taille = () => { const w = t.offsetWidth + 14, h = t.offsetHeight + 14; s.setAttribute('width', w); s.setAttribute('height', h); r.forEach(e => { e.setAttribute('x', 1); e.setAttribute('y', 1); e.setAttribute('width', Math.max(0, w - 2)); e.setAttribute('height', Math.max(0, h - 2)); e.setAttribute('rx', 2); }); };
+    taille(); new ResizeObserver(taille).observe(t);
+    let fin = 0; ScrollTrigger.create({ trigger: t, start: 'top 90%', end: 'bottom 10%', onToggle: st => { clearTimeout(fin); t.classList.toggle('va', st.isActive); if (st.isActive) fin = setTimeout(() => t.classList.remove('va'), 7800); } }); });
+
+  /* ---------- les cartes s'inclinent vers la souris ---------- */
+  const incline = (zone, maj) => { let x = 0, y = 0, n = 0, X = 0, Y = 0, N = 0, id = 0, t0 = 0;
+    const pas = t => { const k = 1 - Math.exp(-Math.min(50, t0 ? t - t0 : 16) / 110); t0 = t; x += (X - x) * k; y += (Y - y) * k; n += (N - n) * k;
+      if (Math.abs(X - x) + Math.abs(Y - y) + Math.abs(N - n) < .004) { x = X; y = Y; n = N; id = 0; t0 = 0; } else id = requestAnimationFrame(pas); maj(x, y, n); };
+    const va = () => { if (!id) id = requestAnimationFrame(pas); };
+    zone.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = zone.getBoundingClientRect(); X = cl(((e.clientX - r.left) / r.width - .5) * 2, -1); Y = cl(((e.clientY - r.top) / r.height - .5) * 2, -1); N = 1; va(); }, { passive: true });
+    zone.addEventListener('pointerleave', () => { X = Y = N = 0; va(); }); };
+  const pose = (e, x, y, n) => { e.style.setProperty('--ix', x.toFixed(3)); e.style.setProperty('--iy', y.toFixed(3)); e.style.setProperty('--in', n.toFixed(3)); };
+  if (souris && large()) $$('.card').forEach(c => incline(c, (x, y, n) => pose(c, x, y, n)));
+
+  /* ---------- photos : découverte, zoom, lumière ---------- */
+  $$('.card, .shop .photo, .mapbox').forEach(c => unefois(c, () => c.classList.add('in'), 12));
+
+  /* ---------- PRELOADER ---------- */
+  const loader = $('#loader'), pct = $('#pct'), msg = $('#loader-msg'), heroImgs = $$('.hero .slides img');
+  const msgs = ['on chauffe les serviettes…', 'on balaie le sol…', 'le prochain fauteuil est pour toi'];
+  const oval = $('#counter-oval'); prepDraw(oval);
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } }); window.__intro = intro;
+  intro.fromTo('#loader .mark', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .8 }, 0);
+  intro.to('#loader .c', { opacity: 1, duration: .3, stagger: .052, ease: 'none' }, .35);
+  const cnt = { v: 0 };
+  intro.to(cnt, { v: 100, duration: 2.2, ease: 'power1.inOut', onUpdate: () => { pct.textContent = Math.round(cnt.v); } }, .2);
+  intro.to(oval, { strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut' }, .2);
+  const traitEl = $('#trait'), trait = { p: 0 };
+  intro.to(trait, { p: 1, duration: 1.35, ease: 'power2.inOut', onUpdate: () => traitEl.style.setProperty('--p', trait.p.toFixed(4)) }, .3);
+  intro.call(() => msg.textContent = msgs[1], null, 1.1);
+  intro.call(() => msg.textContent = msgs[2], null, 2.1);
+  const clip = { t: 100, b: 100 };
+  const setClip = () => loader.style.clipPath = `polygon(-300% 0%, ${clip.t}% 0%, ${clip.b}% 100%, -300% 100%)`;
+  intro.to('#loader .loader-bottom, #loader .mark', { opacity: 0, duration: .3 }, 2.6);
+  intro.set(heroImgs[0], { scale: 1.18 }, 2.7);
+  intro.to(clip, { b: -60, duration: 1.25, ease: 'power3.inOut', onUpdate: setClip }, 2.75);
+  intro.to(clip, { t: -10, duration: 1.25, ease: 'power3.inOut', onUpdate: setClip }, 2.9);
+  intro.to(heroImgs[0], { scale: 1, duration: 1.8, ease: 'power3.out' }, 2.8);
+  intro.to('#nav', { opacity: 1, duration: .8 }, 3.4);
+  intro.call(() => $('#brand-txt').classList.add('va'), null, 3.4);
+  intro.call(() => $$('.hero-tapes .tape').forEach((t, i) => { t.style.setProperty('--dl', (i * .14).toFixed(2) + 's'); t.classList.add('va'); }), null, 3.45);
+  intro.from('.hero-cta .row .btn', { opacity: 0, y: 10, duration: .6, stagger: .12 }, 3.8);
+  intro.call(() => $('.hero-cta .free .ecrit').classList.add('va'), null, 4.0);
+  intro.add(() => draw($('.hero-cta .free path'), .8), 4.0);
+  intro.call(() => { loader.remove(); lenis.start(); startSlides(); ScrollTrigger.refresh(); }, null, 4.1);
+  // un clic, une touche ou la molette abrègent l'ouverture
+  const abrege = () => { if (intro.time() < 2.6) intro.seek(2.6); };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(n => addEventListener(n, abrege, { passive: true, once: true }));
+
+  function startSlides() { if (heroImgs.length < 2) return; let i = 0;
+    const next = () => { if (D.hidden || scrollY > innerHeight) return; const cur = heroImgs[i]; i = (i + 1) % heroImgs.length; const nx = heroImgs[i];
+      gsap.set(nx, { scale: 1.1 }); gsap.to(nx, { opacity: 1, duration: 1.1, ease: 'power2.inOut' }); gsap.to(nx, { scale: 1, duration: 4.4, ease: 'none' }); gsap.to(cur, { opacity: 0, duration: 1.1, ease: 'power2.inOut', delay: .15 }); };
+    gsap.to(heroImgs[0], { scale: 1.06, duration: 3.6, ease: 'none' }); setInterval(next, 3600); }
+
+  /* ---------- header, repère de section, ton du fond ---------- */
+  const nav = $('#nav'); ScrollTrigger.create({ trigger: '#hero', start: 'bottom 80px', onEnter: () => nav.classList.add('solid'), onLeaveBack: () => nav.classList.remove('solid') });
+  const spy = $$('[data-spy]');
+  ['services', 'barbers', 'shop', 'visit'].forEach(id => { const sec = $('#' + id); if (!sec) return;
+    ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: s => { if (s.isActive) spy.forEach(a => a.classList.toggle('active', a.dataset.spy === id)); } }); });
+  ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom 45%', onToggle: s => { if (s.isActive) spy.forEach(a => a.classList.remove('active')); } });
+  const nappes = $$('.fond i'); const ton = t => nappes.forEach(n => n.classList.toggle('on', n.dataset.f === t));
+  $$('[data-ton]').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 60%', onToggle: s => { if (s.isActive) ton(sec.dataset.ton); } }));
+
+  /* ---------- filets, lignes de prestations ---------- */
+  $$('.rule').forEach(r => gsap.to(r, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: r, start: 'top 88%' } }));
+  $$('.srow').forEach((r, i) => { gsap.set(r, { opacity: 0, y: 18 }); gsap.to(r, { opacity: 1, y: 0, duration: .8, ease: 'power3.out', delay: i * .06, scrollTrigger: { trigger: r, start: 'top 90%', onEnter: () => r.classList.add('in') } }); });
+
+  /* ---------- Vendredi : l'image grandit (épinglée) ---------- */
+  const fr = $('.friday .frame');
+  if (fr) { const im = $('img', fr), io = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u), out = u => 1 - Math.pow(1 - u, 4), mix = (a, b, u) => a + (b - a) * u;
+    const applique = u => { const g = large(), q = io(cl(u / (g ? .74 : .8))), o = out(cl((u - (g ? .68 : .62)) / .26)), i = a => (a * (1 - q)).toFixed(2) + '%';
+      fr.style.clipPath = q >= 1 ? 'none' : g ? `inset(${i(20)} ${i(31)} round ${(18 * (1 - q)).toFixed(1)}px)` : `inset(${i(17)} ${i(10)} ${i(14)} round ${(18 * (1 - q)).toFixed(1)}px)`;
+      im.style.transform = `scale(${mix(1.16, 1, q).toFixed(4)})`; fr.style.setProperty('--o', o.toFixed(3)); };
+    const prog = { u: 0 };
+    const ftl = gsap.timeline({ scrollTrigger: { trigger: '.friday', start: 'top top', end: '+=160%', pin: true, scrub: .6, anticipatePin: 1 } });
+    ftl.to(prog, { u: 1, ease: 'none', duration: 1, onUpdate: () => applique(prog.u) }, 0)
+       .to('.friday .head', { opacity: 0, duration: .2 }, .15)
+       .to('.friday .ftitle .c', { opacity: 1, y: 0, rotate: 0, stagger: .035, duration: .45, ease: 'power2.out' }, .3)
+       .to('.friday .fcap', { opacity: 1, y: 0, duration: .3 }, .62)
+       .to('.friday .scroll', { opacity: 1, duration: .25 }, .7);
+    applique(0);
+    ScrollTrigger.create({ trigger: '.friday', start: 'top 10%', once: true, onEnter: () => { draw($('.friday .scroll path'), 1, .4); $('.friday .scroll .ecrit').classList.add('va'); fr.classList.add('in'); } }); }
+
+  /* ---------- barbiers / salon / visite : tracés ---------- */
+  ScrollTrigger.create({ trigger: '.barbers', start: 'top 70%', once: true, onEnter: () => { draw($('.barbers .count path'), 1); draw($('.barbers .pick path'), .9, .6); } });
+  $$('.pt').forEach(p => unefois(p, () => draw($('path', p), .8, .2), 15));
+  $$('.step').forEach(s => unefois(s, () => draw($('.num path', s), .8, .2), 12));
+  unefois($('.mapbox'), () => { draw($('.mapbox .pin path'), 1.1, .9);
+    // la carte OSM mesure sa fenêtre au chargement : on la force à se re-mesurer une fois révélée
+    const f = $('.mapbox iframe'); const remesure = () => { f.style.width = 'calc(120% + 1px)'; requestAnimationFrame(() => f.style.width = ''); };
+    setTimeout(remesure, 1400); f.addEventListener('load', () => setTimeout(remesure, 300)); }, 15);
+
+  /* ---------- bandeau ---------- */
+  gsap.fromTo('.band img', { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
+  unefois($('.band'), () => draw($('.band .l path'), .8, 1.2), 40);
+
+  /* ---------- footer ---------- */
+  $$('footer .giant .c').forEach((c, i) => c.style.setProperty('--k', i));
+  unefois($('footer .giant'), g => g.classList.add('va'), 2);
+  gsap.fromTo('footer .giant', { yPercent: 14 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  addEventListener('load', () => ScrollTrigger.refresh());
+
+  /* ---------- mesure de fluidité : ajouter ?debug à l'adresse ---------- */
+  if (/[?&]debug/.test(location.search)) { const box = boite('div', '', ''); box.id = 'fps'; D.body.append(box); let last = performance.now(), frames = [], pire = 0;
+    const tick = t => { const d = t - last; last = t; frames.push(d); if (d > pire) pire = d; if (frames.length >= 30) { const moy = frames.reduce((a, b) => a + b) / frames.length; box.textContent = `${(1000 / moy).toFixed(0)} fps · ${moy.toFixed(1)} ms/image · pire ${pire.toFixed(0)} ms`; frames = []; pire = 0; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+})();
+</script>
+</body>
+</html>
